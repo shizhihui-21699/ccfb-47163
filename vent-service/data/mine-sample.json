@@ -1,0 +1,409 @@
+{
+  "mineName": "宏岭铁矿（虚构中型地下金属矿）",
+  "nodeCount": 20,
+  "airDensity": 1.18,
+  "branches": [
+    {
+      "id": "S-IN-1",
+      "u": 0,
+      "v": 17,
+      "r": 0.08,
+      "area": 28,
+      "name": "进风井 0~-200m（φ6m 砼碹）"
+    },
+    {
+      "id": "S-IN-2",
+      "u": 17,
+      "v": 18,
+      "r": 0.095,
+      "area": 28,
+      "name": "进风井 -200~-350m"
+    },
+    {
+      "id": "S-IN-3",
+      "u": 18,
+      "v": 19,
+      "r": 0.11,
+      "area": 28,
+      "name": "进风井 -350~-500m"
+    },
+    {
+      "id": "L1-IN-MAIN",
+      "u": 17,
+      "v": 1,
+      "r": 0.22,
+      "area": 14,
+      "name": "-200m 进风主干"
+    },
+    {
+      "id": "L2-IN-MAIN",
+      "u": 18,
+      "v": 5,
+      "r": 0.3,
+      "area": 13,
+      "name": "-350m 进风主干"
+    },
+    {
+      "id": "L3-IN-MAIN",
+      "u": 19,
+      "v": 10,
+      "r": 0.38,
+      "area": 12,
+      "name": "-500m 进风主干"
+    },
+    {
+      "id": "S-EX-FAN",
+      "u": 16,
+      "v": 0,
+      "r": 0.05,
+      "area": 28,
+      "name": "回风井出口主扇段（抽出式）",
+      "fanId": "F-MAIN"
+    },
+    {
+      "id": "S-DOOR",
+      "u": 16,
+      "v": 0,
+      "r": 500,
+      "area": 12,
+      "name": "地表防爆门（平时密闭，拓扑并联）"
+    },
+    {
+      "id": "S-EX-2",
+      "u": 15,
+      "v": 16,
+      "r": 0.075,
+      "area": 28,
+      "name": "回风井 -350~-200m"
+    },
+    {
+      "id": "S-EX-3",
+      "u": 14,
+      "v": 15,
+      "r": 0.09,
+      "area": 28,
+      "name": "回风井 -500~-350m"
+    },
+    {
+      "id": "L1-EX-MAIN",
+      "u": 4,
+      "v": 16,
+      "r": 0.2,
+      "area": 14,
+      "name": "-200m 回风主干"
+    },
+    {
+      "id": "L2-EX-MAIN",
+      "u": 9,
+      "v": 15,
+      "r": 0.28,
+      "area": 13,
+      "name": "-350m 回风主干"
+    },
+    {
+      "id": "L3-EX-MAIN",
+      "u": 13,
+      "v": 14,
+      "r": 0.36,
+      "area": 12,
+      "name": "-500m 回风主干"
+    },
+    {
+      "id": "L1-IN-A",
+      "u": 1,
+      "v": 2,
+      "r": 0.3,
+      "area": 11,
+      "name": "-200m 1#进风联巷"
+    },
+    {
+      "id": "L1-IN-B",
+      "u": 1,
+      "v": 3,
+      "r": 0.34,
+      "area": 11,
+      "name": "-200m 2#进风联巷"
+    },
+    {
+      "id": "L1-ST1",
+      "u": 2,
+      "v": 4,
+      "r": 3.2,
+      "area": 14,
+      "name": "-200m 1#采场工作面",
+      "faceId": "FACE-1"
+    },
+    {
+      "id": "L1-CUT1",
+      "u": 2,
+      "v": 4,
+      "r": 0.8,
+      "area": 9,
+      "name": "-200m 1#穿脉旁路（可设风窗）"
+    },
+    {
+      "id": "L1-ST2",
+      "u": 3,
+      "v": 4,
+      "r": 4.1,
+      "area": 11.5,
+      "name": "-200m 2#采场工作面",
+      "faceId": "FACE-2"
+    },
+    {
+      "id": "L1-CUT2",
+      "u": 3,
+      "v": 4,
+      "r": 1,
+      "area": 9,
+      "name": "-200m 2#穿脉旁路（可设风窗）"
+    },
+    {
+      "id": "L2-IN-A",
+      "u": 5,
+      "v": 6,
+      "r": 0.36,
+      "area": 10.5,
+      "name": "-350m 1#进风联巷"
+    },
+    {
+      "id": "L2-IN-B",
+      "u": 5,
+      "v": 7,
+      "r": 0.4,
+      "area": 10.5,
+      "name": "-350m 2#进风联巷"
+    },
+    {
+      "id": "L2-IN-C",
+      "u": 5,
+      "v": 8,
+      "r": 0.33,
+      "area": 12,
+      "name": "-350m 柴油硐室进风联巷"
+    },
+    {
+      "id": "L2-ST1",
+      "u": 6,
+      "v": 9,
+      "r": 4.8,
+      "area": 11,
+      "name": "-350m 1#采场工作面",
+      "faceId": "FACE-3"
+    },
+    {
+      "id": "L2-CUT1",
+      "u": 6,
+      "v": 9,
+      "r": 1.2,
+      "area": 8.5,
+      "name": "-350m 1#穿脉旁路（可设风窗）"
+    },
+    {
+      "id": "L2-ST2",
+      "u": 7,
+      "v": 9,
+      "r": 5.3,
+      "area": 10,
+      "name": "-350m 2#采场工作面",
+      "faceId": "FACE-4"
+    },
+    {
+      "id": "L2-CUT2",
+      "u": 7,
+      "v": 9,
+      "r": 1.3,
+      "area": 8.5,
+      "name": "-350m 2#穿脉旁路（可设风窗）"
+    },
+    {
+      "id": "L2-DSL",
+      "u": 8,
+      "v": 9,
+      "r": 1.85,
+      "area": 16,
+      "name": "-350m 柴油装载硐室",
+      "faceId": "FACE-5"
+    },
+    {
+      "id": "L2-DSL-BP",
+      "u": 8,
+      "v": 9,
+      "r": 0.45,
+      "area": 9,
+      "name": "-350m 柴油硐室并联旁路（可设风窗）"
+    },
+    {
+      "id": "L3-IN-A",
+      "u": 10,
+      "v": 11,
+      "r": 0.44,
+      "area": 10,
+      "name": "-500m 1#进风联巷"
+    },
+    {
+      "id": "L3-IN-B",
+      "u": 10,
+      "v": 12,
+      "r": 0.48,
+      "area": 10,
+      "name": "-500m 掘进面进风联巷"
+    },
+    {
+      "id": "L3-ST1",
+      "u": 11,
+      "v": 13,
+      "r": 6.1,
+      "area": 9.5,
+      "name": "-500m 1#采场工作面",
+      "faceId": "FACE-6"
+    },
+    {
+      "id": "L3-CUT1",
+      "u": 11,
+      "v": 13,
+      "r": 1.5,
+      "area": 8,
+      "name": "-500m 1#穿脉旁路（可设风窗）"
+    },
+    {
+      "id": "L3-HEAD",
+      "u": 12,
+      "v": 13,
+      "r": 7.4,
+      "area": 8.5,
+      "name": "-500m 深部掘进工作面（局扇压入）",
+      "faceId": "FACE-7"
+    },
+    {
+      "id": "L3-HD-CUT",
+      "u": 12,
+      "v": 13,
+      "r": 1.8,
+      "area": 8,
+      "name": "-500m 掘进面回风联巷旁路（可设风窗）"
+    },
+    {
+      "id": "RP-1",
+      "u": 1,
+      "v": 5,
+      "r": 0.9,
+      "area": 9.5,
+      "name": "-200~-350m 斜坡道"
+    },
+    {
+      "id": "RP-2",
+      "u": 5,
+      "v": 10,
+      "r": 1.05,
+      "area": 9,
+      "name": "-350~-500m 斜坡道"
+    }
+  ],
+  "fans": [
+    {
+      "id": "F-MAIN",
+      "name": "回风井主扇 K40-6-No19",
+      "polynomial": true,
+      "a0": 3200,
+      "a1": 0,
+      "a2": -0.012,
+      "ratedQ": 75,
+      "ratedH": 2525,
+      "reversed": false
+    }
+  ],
+  "faces": [
+    {
+      "id": "FACE-6",
+      "name": "-500m 1#采场",
+      "workers": 75,
+      "explosiveKg": 6,
+      "dieselKw": 20,
+      "perWorkerM3Min": 4,
+      "explosiveCoef": 25,
+      "perDieselM3Min": 4,
+      "reserveFactor": 1.2,
+      "minVelocity": 0.25,
+      "maxVelocity": 4
+    },
+    {
+      "id": "FACE-7",
+      "name": "-500m 深部掘进面",
+      "workers": 69,
+      "explosiveKg": 6,
+      "dieselKw": 0,
+      "perWorkerM3Min": 4,
+      "explosiveCoef": 25,
+      "perDieselM3Min": 4,
+      "reserveFactor": 1.2,
+      "minVelocity": 0.3,
+      "maxVelocity": 4
+    },
+    {
+      "id": "FACE-4",
+      "name": "-350m 2#采场",
+      "workers": 62,
+      "explosiveKg": 6,
+      "dieselKw": 25,
+      "perWorkerM3Min": 4,
+      "explosiveCoef": 25,
+      "perDieselM3Min": 4,
+      "reserveFactor": 1.2,
+      "minVelocity": 0.25,
+      "maxVelocity": 4
+    },
+    {
+      "id": "FACE-5",
+      "name": "-350m 柴油装载硐室",
+      "workers": 4,
+      "explosiveKg": 0,
+      "dieselKw": 94,
+      "perWorkerM3Min": 4,
+      "explosiveCoef": 25,
+      "perDieselM3Min": 4,
+      "reserveFactor": 1.2,
+      "minVelocity": 0.25,
+      "maxVelocity": 4
+    },
+    {
+      "id": "FACE-2",
+      "name": "-200m 2#采场",
+      "workers": 115,
+      "explosiveKg": 8,
+      "dieselKw": 18,
+      "perWorkerM3Min": 4,
+      "explosiveCoef": 25,
+      "perDieselM3Min": 4,
+      "reserveFactor": 1.2,
+      "minVelocity": 0.25,
+      "maxVelocity": 4
+    },
+    {
+      "id": "FACE-3",
+      "name": "-350m 1#采场",
+      "workers": 65,
+      "explosiveKg": 6,
+      "dieselKw": 30,
+      "perWorkerM3Min": 4,
+      "explosiveCoef": 25,
+      "perDieselM3Min": 4,
+      "reserveFactor": 1.2,
+      "minVelocity": 0.25,
+      "maxVelocity": 4
+    },
+    {
+      "id": "FACE-1",
+      "name": "-200m 1#采场",
+      "workers": 125,
+      "explosiveKg": 8,
+      "dieselKw": 20,
+      "perWorkerM3Min": 4,
+      "explosiveCoef": 25,
+      "perDieselM3Min": 4,
+      "reserveFactor": 1.2,
+      "minVelocity": 0.25,
+      "maxVelocity": 4
+    }
+  ]
+}
