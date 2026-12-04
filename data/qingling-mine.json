@@ -1,0 +1,5439 @@
+{
+ "meta": {
+  "name": "青岭铁矿（虚构中型金属矿山）",
+  "code": "QL-IRON-2026-FICTION",
+  "description": "本数据为算法验证用虚构矿山：年产约150万吨的中型地下金属矿，5个中段，副井/主井/斜坡道进风、回风井抽出式主扇；30个采场+10个掘进工作面。所有巷道风阻、风机曲线、设备参数均为虚构，仅用于通风网络解算与调风优化验证。",
+  "airDensity": 1.2,
+  "demand": {
+   "personM3MinPerPerson": 4.0,
+   "blastCoeff": 25.0,
+   "dieselM3MinPerKw": 3.6,
+   "safetyFactor": 1.0
+  },
+  "window": {
+   "k": 1.0,
+   "minArea": 0.25,
+   "maxArea": 6.0
+  }
+ },
+ "nodes": [
+  {
+   "id": "N_ATM",
+   "name": "地表大气（通风边界）",
+   "kind": "atmosphere",
+   "elevation": 1350.0,
+   "x": 700.0,
+   "y": 18.0
+  },
+  {
+   "id": "N_AUX_TOP",
+   "name": "副井井口（人员材料进风）",
+   "kind": "surface",
+   "elevation": 1350.0,
+   "x": 120.0,
+   "y": 60.0
+  },
+  {
+   "id": "N_SKIP_TOP",
+   "name": "主井井口（箕斗提升）",
+   "kind": "surface",
+   "elevation": 1350.0,
+   "x": 250.0,
+   "y": 60.0
+  },
+  {
+   "id": "N_RET_TOP",
+   "name": "回风井井口（主扇出风）",
+   "kind": "surface",
+   "elevation": 1350.0,
+   "x": 1320.0,
+   "y": 60.0
+  },
+  {
+   "id": "N_RAMP_TOP",
+   "name": "斜坡道井口（无轨设备进风）",
+   "kind": "surface",
+   "elevation": 1350.0,
+   "x": 40.0,
+   "y": 60.0
+  },
+  {
+   "id": "N_AUX_L0",
+   "name": "副井一中段(+1300m)车场",
+   "kind": "shaft_station",
+   "elevation": 1300.0,
+   "x": 120.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_SKIP_L0",
+   "name": "主井一中段(+1300m)车场",
+   "kind": "shaft_station",
+   "elevation": 1300.0,
+   "x": 250.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_RET_L0",
+   "name": "回风井一中段(+1300m)石门",
+   "kind": "shaft_station",
+   "elevation": 1300.0,
+   "x": 1320.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_RAMP_L0",
+   "name": "斜坡道一中段(+1300m)接口",
+   "kind": "ramp",
+   "elevation": 1300.0,
+   "x": 40.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_RAMP_M0",
+   "name": "斜坡道折返点1",
+   "kind": "ramp",
+   "elevation": 1275.0,
+   "x": 170.0,
+   "y": 370.0
+  },
+  {
+   "id": "N_H_L0_0",
+   "name": "一中段(+1300m)运输大巷节点0",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 360.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_R_L0_0",
+   "name": "一中段(+1300m)回风大巷节点0",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 360.0,
+   "y": 350.0
+  },
+  {
+   "id": "N_H_L0_1",
+   "name": "一中段(+1300m)运输大巷节点1",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 470.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_R_L0_1",
+   "name": "一中段(+1300m)回风大巷节点1",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 470.0,
+   "y": 350.0
+  },
+  {
+   "id": "N_H_L0_2",
+   "name": "一中段(+1300m)运输大巷节点2",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 580.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_R_L0_2",
+   "name": "一中段(+1300m)回风大巷节点2",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 580.0,
+   "y": 350.0
+  },
+  {
+   "id": "N_H_L0_3",
+   "name": "一中段(+1300m)运输大巷节点3",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 690.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_R_L0_3",
+   "name": "一中段(+1300m)回风大巷节点3",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 690.0,
+   "y": 350.0
+  },
+  {
+   "id": "N_H_L0_4",
+   "name": "一中段(+1300m)运输大巷节点4",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 800.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_R_L0_4",
+   "name": "一中段(+1300m)回风大巷节点4",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 800.0,
+   "y": 350.0
+  },
+  {
+   "id": "N_H_L0_5",
+   "name": "一中段(+1300m)运输大巷节点5",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 910.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_R_L0_5",
+   "name": "一中段(+1300m)回风大巷节点5",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 910.0,
+   "y": 350.0
+  },
+  {
+   "id": "N_H_L0_6",
+   "name": "一中段(+1300m)运输大巷节点6",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 1020.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_R_L0_6",
+   "name": "一中段(+1300m)回风大巷节点6",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 1020.0,
+   "y": 350.0
+  },
+  {
+   "id": "N_H_L0_7",
+   "name": "一中段(+1300m)运输大巷节点7",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 1130.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_R_L0_7",
+   "name": "一中段(+1300m)回风大巷节点7",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 1130.0,
+   "y": 350.0
+  },
+  {
+   "id": "N_H_L0_8",
+   "name": "一中段(+1300m)运输大巷节点8",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 1240.0,
+   "y": 250.0
+  },
+  {
+   "id": "N_R_L0_8",
+   "name": "一中段(+1300m)回风大巷节点8",
+   "kind": "drift_junction",
+   "elevation": 1300.0,
+   "x": 1240.0,
+   "y": 350.0
+  },
+  {
+   "id": "N_P1_L0_B0",
+   "name": "一中段(+1300m)矿块1穿脉节点",
+   "kind": "block",
+   "elevation": 1300.0,
+   "x": 470.0,
+   "y": 276.0
+  },
+  {
+   "id": "N_P2_L0_B0",
+   "name": "一中段(+1300m)矿块1采场节点",
+   "kind": "block",
+   "elevation": 1298.0,
+   "x": 504.0,
+   "y": 302.0
+  },
+  {
+   "id": "N_P3_L0_B0",
+   "name": "一中段(+1300m)矿块1回风天井底",
+   "kind": "block",
+   "elevation": 1296.0,
+   "x": 470.0,
+   "y": 326.0
+  },
+  {
+   "id": "N_P1_L0_B1",
+   "name": "一中段(+1300m)矿块2穿脉节点",
+   "kind": "block",
+   "elevation": 1300.0,
+   "x": 580.0,
+   "y": 276.0
+  },
+  {
+   "id": "N_P2_L0_B1",
+   "name": "一中段(+1300m)矿块2采场节点",
+   "kind": "block",
+   "elevation": 1298.0,
+   "x": 614.0,
+   "y": 302.0
+  },
+  {
+   "id": "N_P3_L0_B1",
+   "name": "一中段(+1300m)矿块2回风天井底",
+   "kind": "block",
+   "elevation": 1296.0,
+   "x": 580.0,
+   "y": 326.0
+  },
+  {
+   "id": "N_P1_L0_B2",
+   "name": "一中段(+1300m)矿块3穿脉节点",
+   "kind": "block",
+   "elevation": 1300.0,
+   "x": 690.0,
+   "y": 276.0
+  },
+  {
+   "id": "N_P2_L0_B2",
+   "name": "一中段(+1300m)矿块3采场节点",
+   "kind": "block",
+   "elevation": 1298.0,
+   "x": 724.0,
+   "y": 302.0
+  },
+  {
+   "id": "N_P3_L0_B2",
+   "name": "一中段(+1300m)矿块3回风天井底",
+   "kind": "block",
+   "elevation": 1296.0,
+   "x": 690.0,
+   "y": 326.0
+  },
+  {
+   "id": "N_P1_L0_B3",
+   "name": "一中段(+1300m)矿块4穿脉节点",
+   "kind": "block",
+   "elevation": 1300.0,
+   "x": 800.0,
+   "y": 276.0
+  },
+  {
+   "id": "N_P2_L0_B3",
+   "name": "一中段(+1300m)矿块4采场节点",
+   "kind": "block",
+   "elevation": 1298.0,
+   "x": 834.0,
+   "y": 302.0
+  },
+  {
+   "id": "N_P3_L0_B3",
+   "name": "一中段(+1300m)矿块4回风天井底",
+   "kind": "block",
+   "elevation": 1296.0,
+   "x": 800.0,
+   "y": 326.0
+  },
+  {
+   "id": "N_P1_L0_B4",
+   "name": "一中段(+1300m)矿块5穿脉节点",
+   "kind": "block",
+   "elevation": 1300.0,
+   "x": 910.0,
+   "y": 276.0
+  },
+  {
+   "id": "N_P2_L0_B4",
+   "name": "一中段(+1300m)矿块5采场节点",
+   "kind": "block",
+   "elevation": 1298.0,
+   "x": 944.0,
+   "y": 302.0
+  },
+  {
+   "id": "N_P3_L0_B4",
+   "name": "一中段(+1300m)矿块5回风天井底",
+   "kind": "block",
+   "elevation": 1296.0,
+   "x": 910.0,
+   "y": 326.0
+  },
+  {
+   "id": "N_P1_L0_B5",
+   "name": "一中段(+1300m)矿块6穿脉节点",
+   "kind": "block",
+   "elevation": 1300.0,
+   "x": 1020.0,
+   "y": 276.0
+  },
+  {
+   "id": "N_P2_L0_B5",
+   "name": "一中段(+1300m)矿块6采场节点",
+   "kind": "block",
+   "elevation": 1298.0,
+   "x": 1054.0,
+   "y": 302.0
+  },
+  {
+   "id": "N_P3_L0_B5",
+   "name": "一中段(+1300m)矿块6回风天井底",
+   "kind": "block",
+   "elevation": 1296.0,
+   "x": 1020.0,
+   "y": 326.0
+  },
+  {
+   "id": "N_DF_W_0",
+   "name": "一中段(+1300m)西部掘进工作面",
+   "kind": "face",
+   "elevation": 1294.0,
+   "x": 250.0,
+   "y": 180.0
+  },
+  {
+   "id": "N_DF_E_0",
+   "name": "一中段(+1300m)东部掘进工作面",
+   "kind": "face",
+   "elevation": 1294.0,
+   "x": 1150.0,
+   "y": 180.0
+  },
+  {
+   "id": "N_AUX_L1",
+   "name": "副井二中段(+1250m)车场",
+   "kind": "shaft_station",
+   "elevation": 1250.0,
+   "x": 120.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_SKIP_L1",
+   "name": "主井二中段(+1250m)车场",
+   "kind": "shaft_station",
+   "elevation": 1250.0,
+   "x": 250.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_RET_L1",
+   "name": "回风井二中段(+1250m)石门",
+   "kind": "shaft_station",
+   "elevation": 1250.0,
+   "x": 1320.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_RAMP_L1",
+   "name": "斜坡道二中段(+1250m)接口",
+   "kind": "ramp",
+   "elevation": 1250.0,
+   "x": 40.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_RAMP_M1",
+   "name": "斜坡道折返点2",
+   "kind": "ramp",
+   "elevation": 1225.0,
+   "x": 170.0,
+   "y": 610.0
+  },
+  {
+   "id": "N_H_L1_0",
+   "name": "二中段(+1250m)运输大巷节点0",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 360.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_R_L1_0",
+   "name": "二中段(+1250m)回风大巷节点0",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 360.0,
+   "y": 590.0
+  },
+  {
+   "id": "N_H_L1_1",
+   "name": "二中段(+1250m)运输大巷节点1",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 470.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_R_L1_1",
+   "name": "二中段(+1250m)回风大巷节点1",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 470.0,
+   "y": 590.0
+  },
+  {
+   "id": "N_H_L1_2",
+   "name": "二中段(+1250m)运输大巷节点2",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 580.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_R_L1_2",
+   "name": "二中段(+1250m)回风大巷节点2",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 580.0,
+   "y": 590.0
+  },
+  {
+   "id": "N_H_L1_3",
+   "name": "二中段(+1250m)运输大巷节点3",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 690.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_R_L1_3",
+   "name": "二中段(+1250m)回风大巷节点3",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 690.0,
+   "y": 590.0
+  },
+  {
+   "id": "N_H_L1_4",
+   "name": "二中段(+1250m)运输大巷节点4",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 800.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_R_L1_4",
+   "name": "二中段(+1250m)回风大巷节点4",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 800.0,
+   "y": 590.0
+  },
+  {
+   "id": "N_H_L1_5",
+   "name": "二中段(+1250m)运输大巷节点5",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 910.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_R_L1_5",
+   "name": "二中段(+1250m)回风大巷节点5",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 910.0,
+   "y": 590.0
+  },
+  {
+   "id": "N_H_L1_6",
+   "name": "二中段(+1250m)运输大巷节点6",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 1020.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_R_L1_6",
+   "name": "二中段(+1250m)回风大巷节点6",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 1020.0,
+   "y": 590.0
+  },
+  {
+   "id": "N_H_L1_7",
+   "name": "二中段(+1250m)运输大巷节点7",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 1130.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_R_L1_7",
+   "name": "二中段(+1250m)回风大巷节点7",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 1130.0,
+   "y": 590.0
+  },
+  {
+   "id": "N_H_L1_8",
+   "name": "二中段(+1250m)运输大巷节点8",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 1240.0,
+   "y": 490.0
+  },
+  {
+   "id": "N_R_L1_8",
+   "name": "二中段(+1250m)回风大巷节点8",
+   "kind": "drift_junction",
+   "elevation": 1250.0,
+   "x": 1240.0,
+   "y": 590.0
+  },
+  {
+   "id": "N_P1_L1_B0",
+   "name": "二中段(+1250m)矿块1穿脉节点",
+   "kind": "block",
+   "elevation": 1250.0,
+   "x": 470.0,
+   "y": 516.0
+  },
+  {
+   "id": "N_P2_L1_B0",
+   "name": "二中段(+1250m)矿块1采场节点",
+   "kind": "block",
+   "elevation": 1248.0,
+   "x": 504.0,
+   "y": 542.0
+  },
+  {
+   "id": "N_P3_L1_B0",
+   "name": "二中段(+1250m)矿块1回风天井底",
+   "kind": "block",
+   "elevation": 1246.0,
+   "x": 470.0,
+   "y": 566.0
+  },
+  {
+   "id": "N_P1_L1_B1",
+   "name": "二中段(+1250m)矿块2穿脉节点",
+   "kind": "block",
+   "elevation": 1250.0,
+   "x": 580.0,
+   "y": 516.0
+  },
+  {
+   "id": "N_P2_L1_B1",
+   "name": "二中段(+1250m)矿块2采场节点",
+   "kind": "block",
+   "elevation": 1248.0,
+   "x": 614.0,
+   "y": 542.0
+  },
+  {
+   "id": "N_P3_L1_B1",
+   "name": "二中段(+1250m)矿块2回风天井底",
+   "kind": "block",
+   "elevation": 1246.0,
+   "x": 580.0,
+   "y": 566.0
+  },
+  {
+   "id": "N_P1_L1_B2",
+   "name": "二中段(+1250m)矿块3穿脉节点",
+   "kind": "block",
+   "elevation": 1250.0,
+   "x": 690.0,
+   "y": 516.0
+  },
+  {
+   "id": "N_P2_L1_B2",
+   "name": "二中段(+1250m)矿块3采场节点",
+   "kind": "block",
+   "elevation": 1248.0,
+   "x": 724.0,
+   "y": 542.0
+  },
+  {
+   "id": "N_P3_L1_B2",
+   "name": "二中段(+1250m)矿块3回风天井底",
+   "kind": "block",
+   "elevation": 1246.0,
+   "x": 690.0,
+   "y": 566.0
+  },
+  {
+   "id": "N_P1_L1_B3",
+   "name": "二中段(+1250m)矿块4穿脉节点",
+   "kind": "block",
+   "elevation": 1250.0,
+   "x": 800.0,
+   "y": 516.0
+  },
+  {
+   "id": "N_P2_L1_B3",
+   "name": "二中段(+1250m)矿块4采场节点",
+   "kind": "block",
+   "elevation": 1248.0,
+   "x": 834.0,
+   "y": 542.0
+  },
+  {
+   "id": "N_P3_L1_B3",
+   "name": "二中段(+1250m)矿块4回风天井底",
+   "kind": "block",
+   "elevation": 1246.0,
+   "x": 800.0,
+   "y": 566.0
+  },
+  {
+   "id": "N_P1_L1_B4",
+   "name": "二中段(+1250m)矿块5穿脉节点",
+   "kind": "block",
+   "elevation": 1250.0,
+   "x": 910.0,
+   "y": 516.0
+  },
+  {
+   "id": "N_P2_L1_B4",
+   "name": "二中段(+1250m)矿块5采场节点",
+   "kind": "block",
+   "elevation": 1248.0,
+   "x": 944.0,
+   "y": 542.0
+  },
+  {
+   "id": "N_P3_L1_B4",
+   "name": "二中段(+1250m)矿块5回风天井底",
+   "kind": "block",
+   "elevation": 1246.0,
+   "x": 910.0,
+   "y": 566.0
+  },
+  {
+   "id": "N_P1_L1_B5",
+   "name": "二中段(+1250m)矿块6穿脉节点",
+   "kind": "block",
+   "elevation": 1250.0,
+   "x": 1020.0,
+   "y": 516.0
+  },
+  {
+   "id": "N_P2_L1_B5",
+   "name": "二中段(+1250m)矿块6采场节点",
+   "kind": "block",
+   "elevation": 1248.0,
+   "x": 1054.0,
+   "y": 542.0
+  },
+  {
+   "id": "N_P3_L1_B5",
+   "name": "二中段(+1250m)矿块6回风天井底",
+   "kind": "block",
+   "elevation": 1246.0,
+   "x": 1020.0,
+   "y": 566.0
+  },
+  {
+   "id": "N_DF_W_1",
+   "name": "二中段(+1250m)西部掘进工作面",
+   "kind": "face",
+   "elevation": 1244.0,
+   "x": 250.0,
+   "y": 420.0
+  },
+  {
+   "id": "N_DF_E_1",
+   "name": "二中段(+1250m)东部掘进工作面",
+   "kind": "face",
+   "elevation": 1244.0,
+   "x": 1150.0,
+   "y": 420.0
+  },
+  {
+   "id": "N_AUX_L2",
+   "name": "副井三中段(+1200m)车场",
+   "kind": "shaft_station",
+   "elevation": 1200.0,
+   "x": 120.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_SKIP_L2",
+   "name": "主井三中段(+1200m)车场",
+   "kind": "shaft_station",
+   "elevation": 1200.0,
+   "x": 250.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_RET_L2",
+   "name": "回风井三中段(+1200m)石门",
+   "kind": "shaft_station",
+   "elevation": 1200.0,
+   "x": 1320.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_RAMP_L2",
+   "name": "斜坡道三中段(+1200m)接口",
+   "kind": "ramp",
+   "elevation": 1200.0,
+   "x": 40.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_RAMP_M2",
+   "name": "斜坡道折返点3",
+   "kind": "ramp",
+   "elevation": 1175.0,
+   "x": 170.0,
+   "y": 850.0
+  },
+  {
+   "id": "N_H_L2_0",
+   "name": "三中段(+1200m)运输大巷节点0",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 360.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_R_L2_0",
+   "name": "三中段(+1200m)回风大巷节点0",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 360.0,
+   "y": 830.0
+  },
+  {
+   "id": "N_H_L2_1",
+   "name": "三中段(+1200m)运输大巷节点1",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 470.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_R_L2_1",
+   "name": "三中段(+1200m)回风大巷节点1",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 470.0,
+   "y": 830.0
+  },
+  {
+   "id": "N_H_L2_2",
+   "name": "三中段(+1200m)运输大巷节点2",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 580.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_R_L2_2",
+   "name": "三中段(+1200m)回风大巷节点2",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 580.0,
+   "y": 830.0
+  },
+  {
+   "id": "N_H_L2_3",
+   "name": "三中段(+1200m)运输大巷节点3",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 690.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_R_L2_3",
+   "name": "三中段(+1200m)回风大巷节点3",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 690.0,
+   "y": 830.0
+  },
+  {
+   "id": "N_H_L2_4",
+   "name": "三中段(+1200m)运输大巷节点4",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 800.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_R_L2_4",
+   "name": "三中段(+1200m)回风大巷节点4",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 800.0,
+   "y": 830.0
+  },
+  {
+   "id": "N_H_L2_5",
+   "name": "三中段(+1200m)运输大巷节点5",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 910.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_R_L2_5",
+   "name": "三中段(+1200m)回风大巷节点5",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 910.0,
+   "y": 830.0
+  },
+  {
+   "id": "N_H_L2_6",
+   "name": "三中段(+1200m)运输大巷节点6",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 1020.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_R_L2_6",
+   "name": "三中段(+1200m)回风大巷节点6",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 1020.0,
+   "y": 830.0
+  },
+  {
+   "id": "N_H_L2_7",
+   "name": "三中段(+1200m)运输大巷节点7",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 1130.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_R_L2_7",
+   "name": "三中段(+1200m)回风大巷节点7",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 1130.0,
+   "y": 830.0
+  },
+  {
+   "id": "N_H_L2_8",
+   "name": "三中段(+1200m)运输大巷节点8",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 1240.0,
+   "y": 730.0
+  },
+  {
+   "id": "N_R_L2_8",
+   "name": "三中段(+1200m)回风大巷节点8",
+   "kind": "drift_junction",
+   "elevation": 1200.0,
+   "x": 1240.0,
+   "y": 830.0
+  },
+  {
+   "id": "N_P1_L2_B0",
+   "name": "三中段(+1200m)矿块1穿脉节点",
+   "kind": "block",
+   "elevation": 1200.0,
+   "x": 470.0,
+   "y": 756.0
+  },
+  {
+   "id": "N_P2_L2_B0",
+   "name": "三中段(+1200m)矿块1采场节点",
+   "kind": "block",
+   "elevation": 1198.0,
+   "x": 504.0,
+   "y": 782.0
+  },
+  {
+   "id": "N_P3_L2_B0",
+   "name": "三中段(+1200m)矿块1回风天井底",
+   "kind": "block",
+   "elevation": 1196.0,
+   "x": 470.0,
+   "y": 806.0
+  },
+  {
+   "id": "N_P1_L2_B1",
+   "name": "三中段(+1200m)矿块2穿脉节点",
+   "kind": "block",
+   "elevation": 1200.0,
+   "x": 580.0,
+   "y": 756.0
+  },
+  {
+   "id": "N_P2_L2_B1",
+   "name": "三中段(+1200m)矿块2采场节点",
+   "kind": "block",
+   "elevation": 1198.0,
+   "x": 614.0,
+   "y": 782.0
+  },
+  {
+   "id": "N_P3_L2_B1",
+   "name": "三中段(+1200m)矿块2回风天井底",
+   "kind": "block",
+   "elevation": 1196.0,
+   "x": 580.0,
+   "y": 806.0
+  },
+  {
+   "id": "N_P1_L2_B2",
+   "name": "三中段(+1200m)矿块3穿脉节点",
+   "kind": "block",
+   "elevation": 1200.0,
+   "x": 690.0,
+   "y": 756.0
+  },
+  {
+   "id": "N_P2_L2_B2",
+   "name": "三中段(+1200m)矿块3采场节点",
+   "kind": "block",
+   "elevation": 1198.0,
+   "x": 724.0,
+   "y": 782.0
+  },
+  {
+   "id": "N_P3_L2_B2",
+   "name": "三中段(+1200m)矿块3回风天井底",
+   "kind": "block",
+   "elevation": 1196.0,
+   "x": 690.0,
+   "y": 806.0
+  },
+  {
+   "id": "N_P1_L2_B3",
+   "name": "三中段(+1200m)矿块4穿脉节点",
+   "kind": "block",
+   "elevation": 1200.0,
+   "x": 800.0,
+   "y": 756.0
+  },
+  {
+   "id": "N_P2_L2_B3",
+   "name": "三中段(+1200m)矿块4采场节点",
+   "kind": "block",
+   "elevation": 1198.0,
+   "x": 834.0,
+   "y": 782.0
+  },
+  {
+   "id": "N_P3_L2_B3",
+   "name": "三中段(+1200m)矿块4回风天井底",
+   "kind": "block",
+   "elevation": 1196.0,
+   "x": 800.0,
+   "y": 806.0
+  },
+  {
+   "id": "N_P1_L2_B4",
+   "name": "三中段(+1200m)矿块5穿脉节点",
+   "kind": "block",
+   "elevation": 1200.0,
+   "x": 910.0,
+   "y": 756.0
+  },
+  {
+   "id": "N_P2_L2_B4",
+   "name": "三中段(+1200m)矿块5采场节点",
+   "kind": "block",
+   "elevation": 1198.0,
+   "x": 944.0,
+   "y": 782.0
+  },
+  {
+   "id": "N_P3_L2_B4",
+   "name": "三中段(+1200m)矿块5回风天井底",
+   "kind": "block",
+   "elevation": 1196.0,
+   "x": 910.0,
+   "y": 806.0
+  },
+  {
+   "id": "N_P1_L2_B5",
+   "name": "三中段(+1200m)矿块6穿脉节点",
+   "kind": "block",
+   "elevation": 1200.0,
+   "x": 1020.0,
+   "y": 756.0
+  },
+  {
+   "id": "N_P2_L2_B5",
+   "name": "三中段(+1200m)矿块6采场节点",
+   "kind": "block",
+   "elevation": 1198.0,
+   "x": 1054.0,
+   "y": 782.0
+  },
+  {
+   "id": "N_P3_L2_B5",
+   "name": "三中段(+1200m)矿块6回风天井底",
+   "kind": "block",
+   "elevation": 1196.0,
+   "x": 1020.0,
+   "y": 806.0
+  },
+  {
+   "id": "N_DF_W_2",
+   "name": "三中段(+1200m)西部掘进工作面",
+   "kind": "face",
+   "elevation": 1194.0,
+   "x": 250.0,
+   "y": 660.0
+  },
+  {
+   "id": "N_DF_E_2",
+   "name": "三中段(+1200m)东部掘进工作面",
+   "kind": "face",
+   "elevation": 1194.0,
+   "x": 1150.0,
+   "y": 660.0
+  },
+  {
+   "id": "N_AUX_L3",
+   "name": "副井四中段(+1150m)车场",
+   "kind": "shaft_station",
+   "elevation": 1150.0,
+   "x": 120.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_SKIP_L3",
+   "name": "主井四中段(+1150m)车场",
+   "kind": "shaft_station",
+   "elevation": 1150.0,
+   "x": 250.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_RET_L3",
+   "name": "回风井四中段(+1150m)石门",
+   "kind": "shaft_station",
+   "elevation": 1150.0,
+   "x": 1320.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_RAMP_L3",
+   "name": "斜坡道四中段(+1150m)接口",
+   "kind": "ramp",
+   "elevation": 1150.0,
+   "x": 40.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_RAMP_M3",
+   "name": "斜坡道折返点4",
+   "kind": "ramp",
+   "elevation": 1125.0,
+   "x": 170.0,
+   "y": 1090.0
+  },
+  {
+   "id": "N_H_L3_0",
+   "name": "四中段(+1150m)运输大巷节点0",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 360.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_R_L3_0",
+   "name": "四中段(+1150m)回风大巷节点0",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 360.0,
+   "y": 1070.0
+  },
+  {
+   "id": "N_H_L3_1",
+   "name": "四中段(+1150m)运输大巷节点1",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 470.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_R_L3_1",
+   "name": "四中段(+1150m)回风大巷节点1",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 470.0,
+   "y": 1070.0
+  },
+  {
+   "id": "N_H_L3_2",
+   "name": "四中段(+1150m)运输大巷节点2",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 580.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_R_L3_2",
+   "name": "四中段(+1150m)回风大巷节点2",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 580.0,
+   "y": 1070.0
+  },
+  {
+   "id": "N_H_L3_3",
+   "name": "四中段(+1150m)运输大巷节点3",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 690.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_R_L3_3",
+   "name": "四中段(+1150m)回风大巷节点3",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 690.0,
+   "y": 1070.0
+  },
+  {
+   "id": "N_H_L3_4",
+   "name": "四中段(+1150m)运输大巷节点4",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 800.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_R_L3_4",
+   "name": "四中段(+1150m)回风大巷节点4",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 800.0,
+   "y": 1070.0
+  },
+  {
+   "id": "N_H_L3_5",
+   "name": "四中段(+1150m)运输大巷节点5",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 910.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_R_L3_5",
+   "name": "四中段(+1150m)回风大巷节点5",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 910.0,
+   "y": 1070.0
+  },
+  {
+   "id": "N_H_L3_6",
+   "name": "四中段(+1150m)运输大巷节点6",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 1020.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_R_L3_6",
+   "name": "四中段(+1150m)回风大巷节点6",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 1020.0,
+   "y": 1070.0
+  },
+  {
+   "id": "N_H_L3_7",
+   "name": "四中段(+1150m)运输大巷节点7",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 1130.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_R_L3_7",
+   "name": "四中段(+1150m)回风大巷节点7",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 1130.0,
+   "y": 1070.0
+  },
+  {
+   "id": "N_H_L3_8",
+   "name": "四中段(+1150m)运输大巷节点8",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 1240.0,
+   "y": 970.0
+  },
+  {
+   "id": "N_R_L3_8",
+   "name": "四中段(+1150m)回风大巷节点8",
+   "kind": "drift_junction",
+   "elevation": 1150.0,
+   "x": 1240.0,
+   "y": 1070.0
+  },
+  {
+   "id": "N_P1_L3_B0",
+   "name": "四中段(+1150m)矿块1穿脉节点",
+   "kind": "block",
+   "elevation": 1150.0,
+   "x": 470.0,
+   "y": 996.0
+  },
+  {
+   "id": "N_P2_L3_B0",
+   "name": "四中段(+1150m)矿块1采场节点",
+   "kind": "block",
+   "elevation": 1148.0,
+   "x": 504.0,
+   "y": 1022.0
+  },
+  {
+   "id": "N_P3_L3_B0",
+   "name": "四中段(+1150m)矿块1回风天井底",
+   "kind": "block",
+   "elevation": 1146.0,
+   "x": 470.0,
+   "y": 1046.0
+  },
+  {
+   "id": "N_P1_L3_B1",
+   "name": "四中段(+1150m)矿块2穿脉节点",
+   "kind": "block",
+   "elevation": 1150.0,
+   "x": 580.0,
+   "y": 996.0
+  },
+  {
+   "id": "N_P2_L3_B1",
+   "name": "四中段(+1150m)矿块2采场节点",
+   "kind": "block",
+   "elevation": 1148.0,
+   "x": 614.0,
+   "y": 1022.0
+  },
+  {
+   "id": "N_P3_L3_B1",
+   "name": "四中段(+1150m)矿块2回风天井底",
+   "kind": "block",
+   "elevation": 1146.0,
+   "x": 580.0,
+   "y": 1046.0
+  },
+  {
+   "id": "N_P1_L3_B2",
+   "name": "四中段(+1150m)矿块3穿脉节点",
+   "kind": "block",
+   "elevation": 1150.0,
+   "x": 690.0,
+   "y": 996.0
+  },
+  {
+   "id": "N_P2_L3_B2",
+   "name": "四中段(+1150m)矿块3采场节点",
+   "kind": "block",
+   "elevation": 1148.0,
+   "x": 724.0,
+   "y": 1022.0
+  },
+  {
+   "id": "N_P3_L3_B2",
+   "name": "四中段(+1150m)矿块3回风天井底",
+   "kind": "block",
+   "elevation": 1146.0,
+   "x": 690.0,
+   "y": 1046.0
+  },
+  {
+   "id": "N_P1_L3_B3",
+   "name": "四中段(+1150m)矿块4穿脉节点",
+   "kind": "block",
+   "elevation": 1150.0,
+   "x": 800.0,
+   "y": 996.0
+  },
+  {
+   "id": "N_P2_L3_B3",
+   "name": "四中段(+1150m)矿块4采场节点",
+   "kind": "block",
+   "elevation": 1148.0,
+   "x": 834.0,
+   "y": 1022.0
+  },
+  {
+   "id": "N_P3_L3_B3",
+   "name": "四中段(+1150m)矿块4回风天井底",
+   "kind": "block",
+   "elevation": 1146.0,
+   "x": 800.0,
+   "y": 1046.0
+  },
+  {
+   "id": "N_P1_L3_B4",
+   "name": "四中段(+1150m)矿块5穿脉节点",
+   "kind": "block",
+   "elevation": 1150.0,
+   "x": 910.0,
+   "y": 996.0
+  },
+  {
+   "id": "N_P2_L3_B4",
+   "name": "四中段(+1150m)矿块5采场节点",
+   "kind": "block",
+   "elevation": 1148.0,
+   "x": 944.0,
+   "y": 1022.0
+  },
+  {
+   "id": "N_P3_L3_B4",
+   "name": "四中段(+1150m)矿块5回风天井底",
+   "kind": "block",
+   "elevation": 1146.0,
+   "x": 910.0,
+   "y": 1046.0
+  },
+  {
+   "id": "N_P1_L3_B5",
+   "name": "四中段(+1150m)矿块6穿脉节点",
+   "kind": "block",
+   "elevation": 1150.0,
+   "x": 1020.0,
+   "y": 996.0
+  },
+  {
+   "id": "N_P2_L3_B5",
+   "name": "四中段(+1150m)矿块6采场节点",
+   "kind": "block",
+   "elevation": 1148.0,
+   "x": 1054.0,
+   "y": 1022.0
+  },
+  {
+   "id": "N_P3_L3_B5",
+   "name": "四中段(+1150m)矿块6回风天井底",
+   "kind": "block",
+   "elevation": 1146.0,
+   "x": 1020.0,
+   "y": 1046.0
+  },
+  {
+   "id": "N_DF_W_3",
+   "name": "四中段(+1150m)西部掘进工作面",
+   "kind": "face",
+   "elevation": 1144.0,
+   "x": 250.0,
+   "y": 900.0
+  },
+  {
+   "id": "N_DF_E_3",
+   "name": "四中段(+1150m)东部掘进工作面",
+   "kind": "face",
+   "elevation": 1144.0,
+   "x": 1150.0,
+   "y": 900.0
+  },
+  {
+   "id": "N_AUX_L4",
+   "name": "副井五中段(+1100m)车场",
+   "kind": "shaft_station",
+   "elevation": 1100.0,
+   "x": 120.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_SKIP_L4",
+   "name": "主井五中段(+1100m)车场",
+   "kind": "shaft_station",
+   "elevation": 1100.0,
+   "x": 250.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_RET_L4",
+   "name": "回风井五中段(+1100m)石门",
+   "kind": "shaft_station",
+   "elevation": 1100.0,
+   "x": 1320.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_RAMP_L4",
+   "name": "斜坡道五中段(+1100m)接口",
+   "kind": "ramp",
+   "elevation": 1100.0,
+   "x": 40.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_H_L4_0",
+   "name": "五中段(+1100m)运输大巷节点0",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 360.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_R_L4_0",
+   "name": "五中段(+1100m)回风大巷节点0",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 360.0,
+   "y": 1310.0
+  },
+  {
+   "id": "N_H_L4_1",
+   "name": "五中段(+1100m)运输大巷节点1",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 470.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_R_L4_1",
+   "name": "五中段(+1100m)回风大巷节点1",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 470.0,
+   "y": 1310.0
+  },
+  {
+   "id": "N_H_L4_2",
+   "name": "五中段(+1100m)运输大巷节点2",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 580.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_R_L4_2",
+   "name": "五中段(+1100m)回风大巷节点2",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 580.0,
+   "y": 1310.0
+  },
+  {
+   "id": "N_H_L4_3",
+   "name": "五中段(+1100m)运输大巷节点3",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 690.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_R_L4_3",
+   "name": "五中段(+1100m)回风大巷节点3",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 690.0,
+   "y": 1310.0
+  },
+  {
+   "id": "N_H_L4_4",
+   "name": "五中段(+1100m)运输大巷节点4",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 800.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_R_L4_4",
+   "name": "五中段(+1100m)回风大巷节点4",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 800.0,
+   "y": 1310.0
+  },
+  {
+   "id": "N_H_L4_5",
+   "name": "五中段(+1100m)运输大巷节点5",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 910.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_R_L4_5",
+   "name": "五中段(+1100m)回风大巷节点5",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 910.0,
+   "y": 1310.0
+  },
+  {
+   "id": "N_H_L4_6",
+   "name": "五中段(+1100m)运输大巷节点6",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 1020.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_R_L4_6",
+   "name": "五中段(+1100m)回风大巷节点6",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 1020.0,
+   "y": 1310.0
+  },
+  {
+   "id": "N_H_L4_7",
+   "name": "五中段(+1100m)运输大巷节点7",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 1130.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_R_L4_7",
+   "name": "五中段(+1100m)回风大巷节点7",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 1130.0,
+   "y": 1310.0
+  },
+  {
+   "id": "N_H_L4_8",
+   "name": "五中段(+1100m)运输大巷节点8",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 1240.0,
+   "y": 1210.0
+  },
+  {
+   "id": "N_R_L4_8",
+   "name": "五中段(+1100m)回风大巷节点8",
+   "kind": "drift_junction",
+   "elevation": 1100.0,
+   "x": 1240.0,
+   "y": 1310.0
+  },
+  {
+   "id": "N_P1_L4_B0",
+   "name": "五中段(+1100m)矿块1穿脉节点",
+   "kind": "block",
+   "elevation": 1100.0,
+   "x": 470.0,
+   "y": 1236.0
+  },
+  {
+   "id": "N_P2_L4_B0",
+   "name": "五中段(+1100m)矿块1采场节点",
+   "kind": "block",
+   "elevation": 1098.0,
+   "x": 504.0,
+   "y": 1262.0
+  },
+  {
+   "id": "N_P3_L4_B0",
+   "name": "五中段(+1100m)矿块1回风天井底",
+   "kind": "block",
+   "elevation": 1096.0,
+   "x": 470.0,
+   "y": 1286.0
+  },
+  {
+   "id": "N_P1_L4_B1",
+   "name": "五中段(+1100m)矿块2穿脉节点",
+   "kind": "block",
+   "elevation": 1100.0,
+   "x": 580.0,
+   "y": 1236.0
+  },
+  {
+   "id": "N_P2_L4_B1",
+   "name": "五中段(+1100m)矿块2采场节点",
+   "kind": "block",
+   "elevation": 1098.0,
+   "x": 614.0,
+   "y": 1262.0
+  },
+  {
+   "id": "N_P3_L4_B1",
+   "name": "五中段(+1100m)矿块2回风天井底",
+   "kind": "block",
+   "elevation": 1096.0,
+   "x": 580.0,
+   "y": 1286.0
+  },
+  {
+   "id": "N_P1_L4_B2",
+   "name": "五中段(+1100m)矿块3穿脉节点",
+   "kind": "block",
+   "elevation": 1100.0,
+   "x": 690.0,
+   "y": 1236.0
+  },
+  {
+   "id": "N_P2_L4_B2",
+   "name": "五中段(+1100m)矿块3采场节点",
+   "kind": "block",
+   "elevation": 1098.0,
+   "x": 724.0,
+   "y": 1262.0
+  },
+  {
+   "id": "N_P3_L4_B2",
+   "name": "五中段(+1100m)矿块3回风天井底",
+   "kind": "block",
+   "elevation": 1096.0,
+   "x": 690.0,
+   "y": 1286.0
+  },
+  {
+   "id": "N_P1_L4_B3",
+   "name": "五中段(+1100m)矿块4穿脉节点",
+   "kind": "block",
+   "elevation": 1100.0,
+   "x": 800.0,
+   "y": 1236.0
+  },
+  {
+   "id": "N_P2_L4_B3",
+   "name": "五中段(+1100m)矿块4采场节点",
+   "kind": "block",
+   "elevation": 1098.0,
+   "x": 834.0,
+   "y": 1262.0
+  },
+  {
+   "id": "N_P3_L4_B3",
+   "name": "五中段(+1100m)矿块4回风天井底",
+   "kind": "block",
+   "elevation": 1096.0,
+   "x": 800.0,
+   "y": 1286.0
+  },
+  {
+   "id": "N_P1_L4_B4",
+   "name": "五中段(+1100m)矿块5穿脉节点",
+   "kind": "block",
+   "elevation": 1100.0,
+   "x": 910.0,
+   "y": 1236.0
+  },
+  {
+   "id": "N_P2_L4_B4",
+   "name": "五中段(+1100m)矿块5采场节点",
+   "kind": "block",
+   "elevation": 1098.0,
+   "x": 944.0,
+   "y": 1262.0
+  },
+  {
+   "id": "N_P3_L4_B4",
+   "name": "五中段(+1100m)矿块5回风天井底",
+   "kind": "block",
+   "elevation": 1096.0,
+   "x": 910.0,
+   "y": 1286.0
+  },
+  {
+   "id": "N_P1_L4_B5",
+   "name": "五中段(+1100m)矿块6穿脉节点",
+   "kind": "block",
+   "elevation": 1100.0,
+   "x": 1020.0,
+   "y": 1236.0
+  },
+  {
+   "id": "N_P2_L4_B5",
+   "name": "五中段(+1100m)矿块6采场节点",
+   "kind": "block",
+   "elevation": 1098.0,
+   "x": 1054.0,
+   "y": 1262.0
+  },
+  {
+   "id": "N_P3_L4_B5",
+   "name": "五中段(+1100m)矿块6回风天井底",
+   "kind": "block",
+   "elevation": 1096.0,
+   "x": 1020.0,
+   "y": 1286.0
+  },
+  {
+   "id": "N_DF_W_4",
+   "name": "五中段(+1100m)西部掘进工作面",
+   "kind": "face",
+   "elevation": 1094.0,
+   "x": 250.0,
+   "y": 1140.0
+  },
+  {
+   "id": "N_DF_E_4",
+   "name": "五中段(+1100m)东部掘进工作面",
+   "kind": "face",
+   "elevation": 1094.0,
+   "x": 1150.0,
+   "y": 1140.0
+  }
+ ],
+ "edges": [
+  {
+   "id": "E_SURF_AUX",
+   "name": "地表→副井井口",
+   "from": "N_ATM",
+   "to": "N_AUX_TOP",
+   "type": "surface_link",
+   "length": 60,
+   "area": 30.0,
+   "r": 0.059232,
+   "regulable": false
+  },
+  {
+   "id": "E_SURF_SKIP",
+   "name": "地表→主井井口",
+   "from": "N_ATM",
+   "to": "N_SKIP_TOP",
+   "type": "surface_link",
+   "length": 60,
+   "area": 26.0,
+   "r": 0.069514,
+   "regulable": false
+  },
+  {
+   "id": "E_SURF_RAMP",
+   "name": "地表→斜坡道井口",
+   "from": "N_ATM",
+   "to": "N_RAMP_TOP",
+   "type": "surface_link",
+   "length": 80,
+   "area": 22.0,
+   "r": 0.068061,
+   "regulable": false
+  },
+  {
+   "id": "E_FAN_MAIN",
+   "name": "1#主扇（抽出式，含扩散器）",
+   "from": "N_RET_TOP",
+   "to": "N_ATM",
+   "type": "fan",
+   "length": 12,
+   "area": 24.0,
+   "r": 0.045627,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_AUX_0",
+   "name": "副井井身段(地表-一中段)",
+   "from": "N_AUX_TOP",
+   "to": "N_AUX_L0",
+   "type": "intake_shaft",
+   "length": 62,
+   "area": 25.0,
+   "r": 0.018722,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_SKIP_0",
+   "name": "主井井身段(地表-一中段)",
+   "from": "N_SKIP_TOP",
+   "to": "N_SKIP_L0",
+   "type": "intake_shaft",
+   "length": 62,
+   "area": 22.0,
+   "r": 0.026297,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_RET_0",
+   "name": "回风井井身段(地表-一中段)",
+   "from": "N_RET_TOP",
+   "to": "N_RET_L0",
+   "type": "return_shaft",
+   "length": 62,
+   "area": 26.0,
+   "r": 0.014782,
+   "regulable": false
+  },
+  {
+   "id": "E_RAMP_TOP",
+   "name": "斜坡道井口段",
+   "from": "N_RAMP_TOP",
+   "to": "N_RAMP_L0",
+   "type": "ramp",
+   "length": 170,
+   "area": 20.0,
+   "r": 0.113732,
+   "regulable": false
+  },
+  {
+   "id": "E_RAMP_0a",
+   "name": "斜坡道下行段1-a",
+   "from": "N_RAMP_L0",
+   "to": "N_RAMP_M0",
+   "type": "ramp",
+   "length": 150,
+   "area": 20.0,
+   "r": 0.096418,
+   "regulable": false
+  },
+  {
+   "id": "E_RAMP_0b",
+   "name": "斜坡道下行段1-b",
+   "from": "N_RAMP_M0",
+   "to": "N_RAMP_L1",
+   "type": "ramp",
+   "length": 150,
+   "area": 20.0,
+   "r": 0.09643,
+   "regulable": false
+  },
+  {
+   "id": "E_HAUL_L0_0",
+   "name": "一中段(+1300m)运输大巷段1",
+   "from": "N_H_L0_0",
+   "to": "N_H_L0_1",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.092374,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L0_0",
+   "name": "一中段(+1300m)回风大巷段1",
+   "from": "N_R_L0_0",
+   "to": "N_R_L0_1",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.137983,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L0_1",
+   "name": "一中段(+1300m)运输大巷段2",
+   "from": "N_H_L0_1",
+   "to": "N_H_L0_2",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.092385,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L0_1",
+   "name": "一中段(+1300m)回风大巷段2",
+   "from": "N_R_L0_1",
+   "to": "N_R_L0_2",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.137999,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L0_2",
+   "name": "一中段(+1300m)运输大巷段3",
+   "from": "N_H_L0_2",
+   "to": "N_H_L0_3",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.092396,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L0_2",
+   "name": "一中段(+1300m)回风大巷段3",
+   "from": "N_R_L0_2",
+   "to": "N_R_L0_3",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.138015,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L0_3",
+   "name": "一中段(+1300m)运输大巷段4",
+   "from": "N_H_L0_3",
+   "to": "N_H_L0_4",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.092406,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L0_3",
+   "name": "一中段(+1300m)回风大巷段4",
+   "from": "N_R_L0_3",
+   "to": "N_R_L0_4",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.138031,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L0_4",
+   "name": "一中段(+1300m)运输大巷段5",
+   "from": "N_H_L0_4",
+   "to": "N_H_L0_5",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.092417,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L0_4",
+   "name": "一中段(+1300m)回风大巷段5",
+   "from": "N_R_L0_4",
+   "to": "N_R_L0_5",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.138047,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L0_5",
+   "name": "一中段(+1300m)运输大巷段6",
+   "from": "N_H_L0_5",
+   "to": "N_H_L0_6",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.092428,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L0_5",
+   "name": "一中段(+1300m)回风大巷段6",
+   "from": "N_R_L0_5",
+   "to": "N_R_L0_6",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.138063,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L0_6",
+   "name": "一中段(+1300m)运输大巷段7",
+   "from": "N_H_L0_6",
+   "to": "N_H_L0_7",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.092438,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L0_6",
+   "name": "一中段(+1300m)回风大巷段7",
+   "from": "N_R_L0_6",
+   "to": "N_R_L0_7",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.138079,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L0_7",
+   "name": "一中段(+1300m)运输大巷段8",
+   "from": "N_H_L0_7",
+   "to": "N_H_L0_8",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.092449,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L0_7",
+   "name": "一中段(+1300m)回风大巷段8",
+   "from": "N_R_L0_7",
+   "to": "N_R_L0_8",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.138095,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_AUX_L0",
+   "name": "副井一中段(+1300m)马头门",
+   "from": "N_AUX_L0",
+   "to": "N_H_L0_0",
+   "type": "station_drift",
+   "length": 95,
+   "area": 18.0,
+   "r": 0.074876,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_SKIP_L0",
+   "name": "主井一中段(+1300m)石门",
+   "from": "N_SKIP_L0",
+   "to": "N_H_L0_0",
+   "type": "station_drift",
+   "length": 115,
+   "area": 16.0,
+   "r": 0.130579,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_RAMP_L0",
+   "name": "斜坡道一中段(+1300m)联络巷",
+   "from": "N_RAMP_L0",
+   "to": "N_H_L0_0",
+   "type": "station_drift",
+   "length": 150,
+   "area": 18.0,
+   "r": 0.118347,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_RET_L0",
+   "name": "一中段(+1300m)回风石门",
+   "from": "N_R_L0_8",
+   "to": "N_RET_L0",
+   "type": "station_drift",
+   "length": 85,
+   "area": 18.0,
+   "r": 0.065961,
+   "regulable": true
+  },
+  {
+   "id": "E_CONN_W_L0",
+   "name": "一中段(+1300m)西端联络巷",
+   "from": "N_H_L0_0",
+   "to": "N_R_L0_0",
+   "type": "connector",
+   "length": 95,
+   "area": 12.0,
+   "r": 0.229297,
+   "regulable": true
+  },
+  {
+   "id": "E_CONN_E_L0",
+   "name": "一中段(+1300m)东端联络巷",
+   "from": "N_H_L0_8",
+   "to": "N_R_L0_8",
+   "type": "connector",
+   "length": 95,
+   "area": 12.0,
+   "r": 0.243143,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L0_B0",
+   "name": "一中段(+1300m)矿块1穿脉巷道",
+   "from": "N_H_L0_1",
+   "to": "N_P1_L0_B0",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.17672,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L0_B0",
+   "name": "一中段(+1300m)矿块1采场工作面",
+   "from": "N_P1_L0_B0",
+   "to": "N_P2_L0_B0",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.236049,
+   "regulable": false,
+   "faceId": "F_ST_0_0"
+  },
+  {
+   "id": "E_CR_L0_B0",
+   "name": "一中段(+1300m)矿块1切割联络巷",
+   "from": "N_P2_L0_B0",
+   "to": "N_P3_L0_B0",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.167929,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L0_B0",
+   "name": "一中段(+1300m)矿块1回风天井",
+   "from": "N_P3_L0_B0",
+   "to": "N_R_L0_1",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.492836,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L0_B1",
+   "name": "一中段(+1300m)矿块2穿脉巷道",
+   "from": "N_H_L0_2",
+   "to": "N_P1_L0_B1",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.17674,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L0_B1",
+   "name": "一中段(+1300m)矿块2采场工作面",
+   "from": "N_P1_L0_B1",
+   "to": "N_P2_L0_B1",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.236077,
+   "regulable": false,
+   "faceId": "F_ST_0_1"
+  },
+  {
+   "id": "E_CR_L0_B1",
+   "name": "一中段(+1300m)矿块2切割联络巷",
+   "from": "N_P2_L0_B1",
+   "to": "N_P3_L0_B1",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.167949,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L0_B1",
+   "name": "一中段(+1300m)矿块2回风天井",
+   "from": "N_P3_L0_B1",
+   "to": "N_R_L0_2",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.492894,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L0_B2",
+   "name": "一中段(+1300m)矿块3穿脉巷道",
+   "from": "N_H_L0_3",
+   "to": "N_P1_L0_B2",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.176761,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L0_B2",
+   "name": "一中段(+1300m)矿块3采场工作面",
+   "from": "N_P1_L0_B2",
+   "to": "N_P2_L0_B2",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.236105,
+   "regulable": false,
+   "faceId": "F_ST_0_2"
+  },
+  {
+   "id": "E_CR_L0_B2",
+   "name": "一中段(+1300m)矿块3切割联络巷",
+   "from": "N_P2_L0_B2",
+   "to": "N_P3_L0_B2",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.167969,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L0_B2",
+   "name": "一中段(+1300m)矿块3回风天井",
+   "from": "N_P3_L0_B2",
+   "to": "N_R_L0_3",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.492951,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L0_B3",
+   "name": "一中段(+1300m)矿块4穿脉巷道",
+   "from": "N_H_L0_4",
+   "to": "N_P1_L0_B3",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.176782,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L0_B3",
+   "name": "一中段(+1300m)矿块4采场工作面",
+   "from": "N_P1_L0_B3",
+   "to": "N_P2_L0_B3",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.236133,
+   "regulable": false,
+   "faceId": "F_ST_0_3"
+  },
+  {
+   "id": "E_CR_L0_B3",
+   "name": "一中段(+1300m)矿块4切割联络巷",
+   "from": "N_P2_L0_B3",
+   "to": "N_P3_L0_B3",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.167989,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L0_B3",
+   "name": "一中段(+1300m)矿块4回风天井",
+   "from": "N_P3_L0_B3",
+   "to": "N_R_L0_4",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.493009,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L0_B4",
+   "name": "一中段(+1300m)矿块5穿脉巷道",
+   "from": "N_H_L0_5",
+   "to": "N_P1_L0_B4",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.176802,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L0_B4",
+   "name": "一中段(+1300m)矿块5采场工作面",
+   "from": "N_P1_L0_B4",
+   "to": "N_P2_L0_B4",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.236161,
+   "regulable": false,
+   "faceId": "F_ST_0_4"
+  },
+  {
+   "id": "E_CR_L0_B4",
+   "name": "一中段(+1300m)矿块5切割联络巷",
+   "from": "N_P2_L0_B4",
+   "to": "N_P3_L0_B4",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.168009,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L0_B4",
+   "name": "一中段(+1300m)矿块5回风天井",
+   "from": "N_P3_L0_B4",
+   "to": "N_R_L0_5",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.493066,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L0_B5",
+   "name": "一中段(+1300m)矿块6穿脉巷道",
+   "from": "N_H_L0_6",
+   "to": "N_P1_L0_B5",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.176823,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L0_B5",
+   "name": "一中段(+1300m)矿块6采场工作面",
+   "from": "N_P1_L0_B5",
+   "to": "N_P2_L0_B5",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.236189,
+   "regulable": false,
+   "faceId": "F_ST_0_5"
+  },
+  {
+   "id": "E_CR_L0_B5",
+   "name": "一中段(+1300m)矿块6切割联络巷",
+   "from": "N_P2_L0_B5",
+   "to": "N_P3_L0_B5",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.168029,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L0_B5",
+   "name": "一中段(+1300m)矿块6回风天井",
+   "from": "N_P3_L0_B5",
+   "to": "N_R_L0_6",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.493124,
+   "regulable": true
+  },
+  {
+   "id": "E_DH_W_0",
+   "name": "一中段(+1300m)西部掘进巷道",
+   "from": "N_H_L0_0",
+   "to": "N_DF_W_0",
+   "type": "development",
+   "length": 140.0,
+   "area": 8.5,
+   "r": 0.94701,
+   "regulable": false,
+   "faceId": "F_DW_0"
+  },
+  {
+   "id": "E_DD_W_0",
+   "name": "一中段(+1300m)西部局扇风筒",
+   "from": "N_H_L0_0",
+   "to": "N_DF_W_0",
+   "type": "duct",
+   "length": 150.0,
+   "area": 0.8,
+   "r": 433.154183,
+   "regulable": false
+  },
+  {
+   "id": "E_DH_E_0",
+   "name": "一中段(+1300m)东部掘进巷道",
+   "from": "N_H_L0_8",
+   "to": "N_DF_E_0",
+   "type": "development",
+   "length": 120.0,
+   "area": 8.5,
+   "r": 0.821774,
+   "regulable": false,
+   "faceId": "F_DE_0"
+  },
+  {
+   "id": "E_DD_E_0",
+   "name": "一中段(+1300m)东部局扇风筒",
+   "from": "N_H_L0_8",
+   "to": "N_DF_E_0",
+   "type": "duct",
+   "length": 130.0,
+   "area": 0.8,
+   "r": 380.134861,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_AUX_1",
+   "name": "副井井身段-二中段(+1250m)",
+   "from": "N_AUX_L0",
+   "to": "N_AUX_L1",
+   "type": "intake_shaft",
+   "length": 52,
+   "area": 25.0,
+   "r": 0.015705,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_SKIP_1",
+   "name": "主井井身段-二中段(+1250m)",
+   "from": "N_SKIP_L0",
+   "to": "N_SKIP_L1",
+   "type": "intake_shaft",
+   "length": 52,
+   "area": 22.0,
+   "r": 0.022058,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_RET_1",
+   "name": "回风井井身段-二中段(+1250m)",
+   "from": "N_RET_L0",
+   "to": "N_RET_L1",
+   "type": "return_shaft",
+   "length": 52,
+   "area": 26.0,
+   "r": 0.012399,
+   "regulable": false
+  },
+  {
+   "id": "E_RAMP_1a",
+   "name": "斜坡道下行段2-a",
+   "from": "N_RAMP_L1",
+   "to": "N_RAMP_M1",
+   "type": "ramp",
+   "length": 150,
+   "area": 20.0,
+   "r": 0.097938,
+   "regulable": false
+  },
+  {
+   "id": "E_RAMP_1b",
+   "name": "斜坡道下行段2-b",
+   "from": "N_RAMP_M1",
+   "to": "N_RAMP_L2",
+   "type": "ramp",
+   "length": 150,
+   "area": 20.0,
+   "r": 0.09795,
+   "regulable": false
+  },
+  {
+   "id": "E_HAUL_L1_0",
+   "name": "二中段(+1250m)运输大巷段1",
+   "from": "N_H_L1_0",
+   "to": "N_H_L1_1",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.083443,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L1_0",
+   "name": "二中段(+1250m)回风大巷段1",
+   "from": "N_R_L1_0",
+   "to": "N_R_L1_1",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.140561,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L1_1",
+   "name": "二中段(+1250m)运输大巷段2",
+   "from": "N_H_L1_1",
+   "to": "N_H_L1_2",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.083454,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L1_1",
+   "name": "二中段(+1250m)回风大巷段2",
+   "from": "N_R_L1_1",
+   "to": "N_R_L1_2",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.140577,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L1_2",
+   "name": "二中段(+1250m)运输大巷段3",
+   "from": "N_H_L1_2",
+   "to": "N_H_L1_3",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.083464,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L1_2",
+   "name": "二中段(+1250m)回风大巷段3",
+   "from": "N_R_L1_2",
+   "to": "N_R_L1_3",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.140593,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L1_3",
+   "name": "二中段(+1250m)运输大巷段4",
+   "from": "N_H_L1_3",
+   "to": "N_H_L1_4",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.083475,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L1_3",
+   "name": "二中段(+1250m)回风大巷段4",
+   "from": "N_R_L1_3",
+   "to": "N_R_L1_4",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.140609,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L1_4",
+   "name": "二中段(+1250m)运输大巷段5",
+   "from": "N_H_L1_4",
+   "to": "N_H_L1_5",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.083486,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L1_4",
+   "name": "二中段(+1250m)回风大巷段5",
+   "from": "N_R_L1_4",
+   "to": "N_R_L1_5",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.140625,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L1_5",
+   "name": "二中段(+1250m)运输大巷段6",
+   "from": "N_H_L1_5",
+   "to": "N_H_L1_6",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.083496,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L1_5",
+   "name": "二中段(+1250m)回风大巷段6",
+   "from": "N_R_L1_5",
+   "to": "N_R_L1_6",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.140641,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L1_6",
+   "name": "二中段(+1250m)运输大巷段7",
+   "from": "N_H_L1_6",
+   "to": "N_H_L1_7",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.083507,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L1_6",
+   "name": "二中段(+1250m)回风大巷段7",
+   "from": "N_R_L1_6",
+   "to": "N_R_L1_7",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.140657,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L1_7",
+   "name": "二中段(+1250m)运输大巷段8",
+   "from": "N_H_L1_7",
+   "to": "N_H_L1_8",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.083518,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L1_7",
+   "name": "二中段(+1250m)回风大巷段8",
+   "from": "N_R_L1_7",
+   "to": "N_R_L1_8",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.140673,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_AUX_L1",
+   "name": "副井二中段(+1250m)马头门",
+   "from": "N_AUX_L1",
+   "to": "N_H_L1_0",
+   "type": "station_drift",
+   "length": 95,
+   "area": 18.0,
+   "r": 0.074886,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_SKIP_L1",
+   "name": "主井二中段(+1250m)石门",
+   "from": "N_SKIP_L1",
+   "to": "N_H_L1_0",
+   "type": "station_drift",
+   "length": 115,
+   "area": 16.0,
+   "r": 0.130595,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_RAMP_L1",
+   "name": "斜坡道二中段(+1250m)联络巷",
+   "from": "N_RAMP_L1",
+   "to": "N_H_L1_0",
+   "type": "station_drift",
+   "length": 150,
+   "area": 18.0,
+   "r": 0.118362,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_RET_L1",
+   "name": "二中段(+1250m)回风石门",
+   "from": "N_R_L1_8",
+   "to": "N_RET_L1",
+   "type": "station_drift",
+   "length": 85,
+   "area": 18.0,
+   "r": 0.065969,
+   "regulable": true
+  },
+  {
+   "id": "E_CONN_W_L1",
+   "name": "二中段(+1250m)西端联络巷",
+   "from": "N_H_L1_0",
+   "to": "N_R_L1_0",
+   "type": "connector",
+   "length": 95,
+   "area": 12.0,
+   "r": 0.229325,
+   "regulable": true
+  },
+  {
+   "id": "E_CONN_E_L1",
+   "name": "二中段(+1250m)东端联络巷",
+   "from": "N_H_L1_8",
+   "to": "N_R_L1_8",
+   "type": "connector",
+   "length": 95,
+   "area": 12.0,
+   "r": 0.243172,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L1_B0",
+   "name": "二中段(+1250m)矿块1穿脉巷道",
+   "from": "N_H_L1_1",
+   "to": "N_P1_L1_B0",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.178466,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L1_B0",
+   "name": "二中段(+1250m)矿块1采场工作面",
+   "from": "N_P1_L1_B0",
+   "to": "N_P2_L1_B0",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.238421,
+   "regulable": false,
+   "faceId": "F_ST_1_0"
+  },
+  {
+   "id": "E_CR_L1_B0",
+   "name": "二中段(+1250m)矿块1切割联络巷",
+   "from": "N_P2_L1_B0",
+   "to": "N_P3_L1_B0",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.169623,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L1_B0",
+   "name": "二中段(+1250m)矿块1回风天井",
+   "from": "N_P3_L1_B0",
+   "to": "N_R_L1_1",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.49755,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L1_B1",
+   "name": "二中段(+1250m)矿块2穿脉巷道",
+   "from": "N_H_L1_2",
+   "to": "N_P1_L1_B1",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.178487,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L1_B1",
+   "name": "二中段(+1250m)矿块2采场工作面",
+   "from": "N_P1_L1_B1",
+   "to": "N_P2_L1_B1",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.238449,
+   "regulable": false,
+   "faceId": "F_ST_1_1"
+  },
+  {
+   "id": "E_CR_L1_B1",
+   "name": "二中段(+1250m)矿块2切割联络巷",
+   "from": "N_P2_L1_B1",
+   "to": "N_P3_L1_B1",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.169643,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L1_B1",
+   "name": "二中段(+1250m)矿块2回风天井",
+   "from": "N_P3_L1_B1",
+   "to": "N_R_L1_2",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.497608,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L1_B2",
+   "name": "二中段(+1250m)矿块3穿脉巷道",
+   "from": "N_H_L1_3",
+   "to": "N_P1_L1_B2",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.178507,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L1_B2",
+   "name": "二中段(+1250m)矿块3采场工作面",
+   "from": "N_P1_L1_B2",
+   "to": "N_P2_L1_B2",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.238477,
+   "regulable": false,
+   "faceId": "F_ST_1_2"
+  },
+  {
+   "id": "E_CR_L1_B2",
+   "name": "二中段(+1250m)矿块3切割联络巷",
+   "from": "N_P2_L1_B2",
+   "to": "N_P3_L1_B2",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.169663,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L1_B2",
+   "name": "二中段(+1250m)矿块3回风天井",
+   "from": "N_P3_L1_B2",
+   "to": "N_R_L1_3",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.497665,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L1_B3",
+   "name": "二中段(+1250m)矿块4穿脉巷道",
+   "from": "N_H_L1_4",
+   "to": "N_P1_L1_B3",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.178528,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L1_B3",
+   "name": "二中段(+1250m)矿块4采场工作面",
+   "from": "N_P1_L1_B3",
+   "to": "N_P2_L1_B3",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.238505,
+   "regulable": false,
+   "faceId": "F_ST_1_3"
+  },
+  {
+   "id": "E_CR_L1_B3",
+   "name": "二中段(+1250m)矿块4切割联络巷",
+   "from": "N_P2_L1_B3",
+   "to": "N_P3_L1_B3",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.169683,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L1_B3",
+   "name": "二中段(+1250m)矿块4回风天井",
+   "from": "N_P3_L1_B3",
+   "to": "N_R_L1_4",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.497723,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L1_B4",
+   "name": "二中段(+1250m)矿块5穿脉巷道",
+   "from": "N_H_L1_5",
+   "to": "N_P1_L1_B4",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.178548,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L1_B4",
+   "name": "二中段(+1250m)矿块5采场工作面",
+   "from": "N_P1_L1_B4",
+   "to": "N_P2_L1_B4",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.238533,
+   "regulable": false,
+   "faceId": "F_ST_1_4"
+  },
+  {
+   "id": "E_CR_L1_B4",
+   "name": "二中段(+1250m)矿块5切割联络巷",
+   "from": "N_P2_L1_B4",
+   "to": "N_P3_L1_B4",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.169703,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L1_B4",
+   "name": "二中段(+1250m)矿块5回风天井",
+   "from": "N_P3_L1_B4",
+   "to": "N_R_L1_5",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.49778,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L1_B5",
+   "name": "二中段(+1250m)矿块6穿脉巷道",
+   "from": "N_H_L1_6",
+   "to": "N_P1_L1_B5",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.178569,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L1_B5",
+   "name": "二中段(+1250m)矿块6采场工作面",
+   "from": "N_P1_L1_B5",
+   "to": "N_P2_L1_B5",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.238561,
+   "regulable": false,
+   "faceId": "F_ST_1_5"
+  },
+  {
+   "id": "E_CR_L1_B5",
+   "name": "二中段(+1250m)矿块6切割联络巷",
+   "from": "N_P2_L1_B5",
+   "to": "N_P3_L1_B5",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.169723,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L1_B5",
+   "name": "二中段(+1250m)矿块6回风天井",
+   "from": "N_P3_L1_B5",
+   "to": "N_R_L1_6",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.497838,
+   "regulable": true
+  },
+  {
+   "id": "E_DH_W_1",
+   "name": "二中段(+1250m)西部掘进巷道",
+   "from": "N_H_L1_0",
+   "to": "N_DF_W_1",
+   "type": "development",
+   "length": 140.0,
+   "area": 8.5,
+   "r": 0.947125,
+   "regulable": false,
+   "faceId": "F_DW_1"
+  },
+  {
+   "id": "E_DD_W_1",
+   "name": "二中段(+1250m)西部局扇风筒",
+   "from": "N_H_L1_0",
+   "to": "N_DF_W_1",
+   "type": "duct",
+   "length": 150.0,
+   "area": 0.8,
+   "r": 433.207741,
+   "regulable": false
+  },
+  {
+   "id": "E_DH_E_1",
+   "name": "二中段(+1250m)东部掘进巷道",
+   "from": "N_H_L1_8",
+   "to": "N_DF_E_1",
+   "type": "development",
+   "length": 120.0,
+   "area": 8.5,
+   "r": 0.821872,
+   "regulable": false,
+   "faceId": "F_DE_1"
+  },
+  {
+   "id": "E_DD_E_1",
+   "name": "二中段(+1250m)东部局扇风筒",
+   "from": "N_H_L1_8",
+   "to": "N_DF_E_1",
+   "type": "duct",
+   "length": 130.0,
+   "area": 0.8,
+   "r": 380.181278,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_AUX_2",
+   "name": "副井井身段-三中段(+1200m)",
+   "from": "N_AUX_L1",
+   "to": "N_AUX_L2",
+   "type": "intake_shaft",
+   "length": 52,
+   "area": 25.0,
+   "r": 0.015706,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_SKIP_2",
+   "name": "主井井身段-三中段(+1200m)",
+   "from": "N_SKIP_L1",
+   "to": "N_SKIP_L2",
+   "type": "intake_shaft",
+   "length": 52,
+   "area": 22.0,
+   "r": 0.022061,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_RET_2",
+   "name": "回风井井身段-三中段(+1200m)",
+   "from": "N_RET_L1",
+   "to": "N_RET_L2",
+   "type": "return_shaft",
+   "length": 52,
+   "area": 26.0,
+   "r": 0.012401,
+   "regulable": false
+  },
+  {
+   "id": "E_RAMP_2a",
+   "name": "斜坡道下行段3-a",
+   "from": "N_RAMP_L2",
+   "to": "N_RAMP_M2",
+   "type": "ramp",
+   "length": 150,
+   "area": 20.0,
+   "r": 0.099458,
+   "regulable": false
+  },
+  {
+   "id": "E_RAMP_2b",
+   "name": "斜坡道下行段3-b",
+   "from": "N_RAMP_M2",
+   "to": "N_RAMP_L3",
+   "type": "ramp",
+   "length": 150,
+   "area": 20.0,
+   "r": 0.09947,
+   "regulable": false
+  },
+  {
+   "id": "E_HAUL_L2_0",
+   "name": "三中段(+1200m)运输大巷段1",
+   "from": "N_H_L2_0",
+   "to": "N_H_L2_1",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.085157,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L2_0",
+   "name": "三中段(+1200m)回风大巷段1",
+   "from": "N_R_L2_0",
+   "to": "N_R_L2_1",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.127127,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L2_1",
+   "name": "三中段(+1200m)运输大巷段2",
+   "from": "N_H_L2_1",
+   "to": "N_H_L2_2",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.085168,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L2_1",
+   "name": "三中段(+1200m)回风大巷段2",
+   "from": "N_R_L2_1",
+   "to": "N_R_L2_2",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.127143,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L2_2",
+   "name": "三中段(+1200m)运输大巷段3",
+   "from": "N_H_L2_2",
+   "to": "N_H_L2_3",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.085178,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L2_2",
+   "name": "三中段(+1200m)回风大巷段3",
+   "from": "N_R_L2_2",
+   "to": "N_R_L2_3",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.127159,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L2_3",
+   "name": "三中段(+1200m)运输大巷段4",
+   "from": "N_H_L2_3",
+   "to": "N_H_L2_4",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.085189,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L2_3",
+   "name": "三中段(+1200m)回风大巷段4",
+   "from": "N_R_L2_3",
+   "to": "N_R_L2_4",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.127175,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L2_4",
+   "name": "三中段(+1200m)运输大巷段5",
+   "from": "N_H_L2_4",
+   "to": "N_H_L2_5",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.0852,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L2_4",
+   "name": "三中段(+1200m)回风大巷段5",
+   "from": "N_R_L2_4",
+   "to": "N_R_L2_5",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.127191,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L2_5",
+   "name": "三中段(+1200m)运输大巷段6",
+   "from": "N_H_L2_5",
+   "to": "N_H_L2_6",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.08521,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L2_5",
+   "name": "三中段(+1200m)回风大巷段6",
+   "from": "N_R_L2_5",
+   "to": "N_R_L2_6",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.127207,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L2_6",
+   "name": "三中段(+1200m)运输大巷段7",
+   "from": "N_H_L2_6",
+   "to": "N_H_L2_7",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.085221,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L2_6",
+   "name": "三中段(+1200m)回风大巷段7",
+   "from": "N_R_L2_6",
+   "to": "N_R_L2_7",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.127223,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L2_7",
+   "name": "三中段(+1200m)运输大巷段8",
+   "from": "N_H_L2_7",
+   "to": "N_H_L2_8",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.085231,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L2_7",
+   "name": "三中段(+1200m)回风大巷段8",
+   "from": "N_R_L2_7",
+   "to": "N_R_L2_8",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.127239,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_AUX_L2",
+   "name": "副井三中段(+1200m)马头门",
+   "from": "N_AUX_L2",
+   "to": "N_H_L2_0",
+   "type": "station_drift",
+   "length": 95,
+   "area": 18.0,
+   "r": 0.074895,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_SKIP_L2",
+   "name": "主井三中段(+1200m)石门",
+   "from": "N_SKIP_L2",
+   "to": "N_H_L2_0",
+   "type": "station_drift",
+   "length": 115,
+   "area": 16.0,
+   "r": 0.13061,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_RAMP_L2",
+   "name": "斜坡道三中段(+1200m)联络巷",
+   "from": "N_RAMP_L2",
+   "to": "N_H_L2_0",
+   "type": "station_drift",
+   "length": 150,
+   "area": 18.0,
+   "r": 0.118377,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_RET_L2",
+   "name": "三中段(+1200m)回风石门",
+   "from": "N_R_L2_8",
+   "to": "N_RET_L2",
+   "type": "station_drift",
+   "length": 85,
+   "area": 18.0,
+   "r": 0.065977,
+   "regulable": true
+  },
+  {
+   "id": "E_CONN_W_L2",
+   "name": "三中段(+1200m)西端联络巷",
+   "from": "N_H_L2_0",
+   "to": "N_R_L2_0",
+   "type": "connector",
+   "length": 95,
+   "area": 12.0,
+   "r": 0.229354,
+   "regulable": true
+  },
+  {
+   "id": "E_CONN_E_L2",
+   "name": "三中段(+1200m)东端联络巷",
+   "from": "N_H_L2_8",
+   "to": "N_R_L2_8",
+   "type": "connector",
+   "length": 95,
+   "area": 12.0,
+   "r": 0.2432,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L2_B0",
+   "name": "三中段(+1200m)矿块1穿脉巷道",
+   "from": "N_H_L2_1",
+   "to": "N_P1_L2_B0",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.180213,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L2_B0",
+   "name": "三中段(+1200m)矿块1采场工作面",
+   "from": "N_P1_L2_B0",
+   "to": "N_P2_L2_B0",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.240709,
+   "regulable": false,
+   "faceId": "F_ST_2_0"
+  },
+  {
+   "id": "E_CR_L2_B0",
+   "name": "三中段(+1200m)矿块1切割联络巷",
+   "from": "N_P2_L2_B0",
+   "to": "N_P3_L2_B0",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.171317,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L2_B0",
+   "name": "三中段(+1200m)矿块1回风天井",
+   "from": "N_P3_L2_B0",
+   "to": "N_R_L2_1",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.502437,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L2_B1",
+   "name": "三中段(+1200m)矿块2穿脉巷道",
+   "from": "N_H_L2_2",
+   "to": "N_P1_L2_B1",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.180233,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L2_B1",
+   "name": "三中段(+1200m)矿块2采场工作面",
+   "from": "N_P1_L2_B1",
+   "to": "N_P2_L2_B1",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.240737,
+   "regulable": false,
+   "faceId": "F_ST_2_1"
+  },
+  {
+   "id": "E_CR_L2_B1",
+   "name": "三中段(+1200m)矿块2切割联络巷",
+   "from": "N_P2_L2_B1",
+   "to": "N_P3_L2_B1",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.171337,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L2_B1",
+   "name": "三中段(+1200m)矿块2回风天井",
+   "from": "N_P3_L2_B1",
+   "to": "N_R_L2_2",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.502495,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L2_B2",
+   "name": "三中段(+1200m)矿块3穿脉巷道",
+   "from": "N_H_L2_3",
+   "to": "N_P1_L2_B2",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.180254,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L2_B2",
+   "name": "三中段(+1200m)矿块3采场工作面",
+   "from": "N_P1_L2_B2",
+   "to": "N_P2_L2_B2",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.240765,
+   "regulable": false,
+   "faceId": "F_ST_2_2"
+  },
+  {
+   "id": "E_CR_L2_B2",
+   "name": "三中段(+1200m)矿块3切割联络巷",
+   "from": "N_P2_L2_B2",
+   "to": "N_P3_L2_B2",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.171357,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L2_B2",
+   "name": "三中段(+1200m)矿块3回风天井",
+   "from": "N_P3_L2_B2",
+   "to": "N_R_L2_3",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.502552,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L2_B3",
+   "name": "三中段(+1200m)矿块4穿脉巷道",
+   "from": "N_H_L2_4",
+   "to": "N_P1_L2_B3",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.180274,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L2_B3",
+   "name": "三中段(+1200m)矿块4采场工作面",
+   "from": "N_P1_L2_B3",
+   "to": "N_P2_L2_B3",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.240793,
+   "regulable": false,
+   "faceId": "F_ST_2_3"
+  },
+  {
+   "id": "E_CR_L2_B3",
+   "name": "三中段(+1200m)矿块4切割联络巷",
+   "from": "N_P2_L2_B3",
+   "to": "N_P3_L2_B3",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.171377,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L2_B3",
+   "name": "三中段(+1200m)矿块4回风天井",
+   "from": "N_P3_L2_B3",
+   "to": "N_R_L2_4",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.50261,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L2_B4",
+   "name": "三中段(+1200m)矿块5穿脉巷道",
+   "from": "N_H_L2_5",
+   "to": "N_P1_L2_B4",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.180295,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L2_B4",
+   "name": "三中段(+1200m)矿块5采场工作面",
+   "from": "N_P1_L2_B4",
+   "to": "N_P2_L2_B4",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.240821,
+   "regulable": false,
+   "faceId": "F_ST_2_4"
+  },
+  {
+   "id": "E_CR_L2_B4",
+   "name": "三中段(+1200m)矿块5切割联络巷",
+   "from": "N_P2_L2_B4",
+   "to": "N_P3_L2_B4",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.171397,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L2_B4",
+   "name": "三中段(+1200m)矿块5回风天井",
+   "from": "N_P3_L2_B4",
+   "to": "N_R_L2_5",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.502667,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L2_B5",
+   "name": "三中段(+1200m)矿块6穿脉巷道",
+   "from": "N_H_L2_6",
+   "to": "N_P1_L2_B5",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.180315,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L2_B5",
+   "name": "三中段(+1200m)矿块6采场工作面",
+   "from": "N_P1_L2_B5",
+   "to": "N_P2_L2_B5",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.240849,
+   "regulable": false,
+   "faceId": "F_ST_2_5"
+  },
+  {
+   "id": "E_CR_L2_B5",
+   "name": "三中段(+1200m)矿块6切割联络巷",
+   "from": "N_P2_L2_B5",
+   "to": "N_P3_L2_B5",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.171417,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L2_B5",
+   "name": "三中段(+1200m)矿块6回风天井",
+   "from": "N_P3_L2_B5",
+   "to": "N_R_L2_6",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.502724,
+   "regulable": true
+  },
+  {
+   "id": "E_DH_W_2",
+   "name": "三中段(+1200m)西部掘进巷道",
+   "from": "N_H_L2_0",
+   "to": "N_DF_W_2",
+   "type": "development",
+   "length": 140.0,
+   "area": 8.5,
+   "r": 0.94724,
+   "regulable": false,
+   "faceId": "F_DW_2"
+  },
+  {
+   "id": "E_DD_W_2",
+   "name": "三中段(+1200m)西部局扇风筒",
+   "from": "N_H_L2_0",
+   "to": "N_DF_W_2",
+   "type": "duct",
+   "length": 150.0,
+   "area": 0.8,
+   "r": 433.2613,
+   "regulable": false
+  },
+  {
+   "id": "E_DH_E_2",
+   "name": "三中段(+1200m)东部掘进巷道",
+   "from": "N_H_L2_8",
+   "to": "N_DF_E_2",
+   "type": "development",
+   "length": 120.0,
+   "area": 8.5,
+   "r": 0.821971,
+   "regulable": false,
+   "faceId": "F_DE_2"
+  },
+  {
+   "id": "E_DD_E_2",
+   "name": "三中段(+1200m)东部局扇风筒",
+   "from": "N_H_L2_8",
+   "to": "N_DF_E_2",
+   "type": "duct",
+   "length": 130.0,
+   "area": 0.8,
+   "r": 380.227696,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_AUX_3",
+   "name": "副井井身段-四中段(+1150m)",
+   "from": "N_AUX_L2",
+   "to": "N_AUX_L3",
+   "type": "intake_shaft",
+   "length": 52,
+   "area": 25.0,
+   "r": 0.015708,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_SKIP_3",
+   "name": "主井井身段-四中段(+1150m)",
+   "from": "N_SKIP_L2",
+   "to": "N_SKIP_L3",
+   "type": "intake_shaft",
+   "length": 52,
+   "area": 22.0,
+   "r": 0.022064,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_RET_3",
+   "name": "回风井井身段-四中段(+1150m)",
+   "from": "N_RET_L2",
+   "to": "N_RET_L3",
+   "type": "return_shaft",
+   "length": 52,
+   "area": 26.0,
+   "r": 0.012402,
+   "regulable": false
+  },
+  {
+   "id": "E_RAMP_3a",
+   "name": "斜坡道下行段4-a",
+   "from": "N_RAMP_L3",
+   "to": "N_RAMP_M3",
+   "type": "ramp",
+   "length": 150,
+   "area": 20.0,
+   "r": 0.100978,
+   "regulable": false
+  },
+  {
+   "id": "E_RAMP_3b",
+   "name": "斜坡道下行段4-b",
+   "from": "N_RAMP_M3",
+   "to": "N_RAMP_L4",
+   "type": "ramp",
+   "length": 150,
+   "area": 20.0,
+   "r": 0.10099,
+   "regulable": false
+  },
+  {
+   "id": "E_HAUL_L3_0",
+   "name": "四中段(+1150m)运输大巷段1",
+   "from": "N_H_L3_0",
+   "to": "N_H_L3_1",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.086871,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L3_0",
+   "name": "四中段(+1150m)回风大巷段1",
+   "from": "N_R_L3_0",
+   "to": "N_R_L3_1",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.129705,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L3_1",
+   "name": "四中段(+1150m)运输大巷段2",
+   "from": "N_H_L3_1",
+   "to": "N_H_L3_2",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.086882,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L3_1",
+   "name": "四中段(+1150m)回风大巷段2",
+   "from": "N_R_L3_1",
+   "to": "N_R_L3_2",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.129721,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L3_2",
+   "name": "四中段(+1150m)运输大巷段3",
+   "from": "N_H_L3_2",
+   "to": "N_H_L3_3",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.086892,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L3_2",
+   "name": "四中段(+1150m)回风大巷段3",
+   "from": "N_R_L3_2",
+   "to": "N_R_L3_3",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.129737,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L3_3",
+   "name": "四中段(+1150m)运输大巷段4",
+   "from": "N_H_L3_3",
+   "to": "N_H_L3_4",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.086903,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L3_3",
+   "name": "四中段(+1150m)回风大巷段4",
+   "from": "N_R_L3_3",
+   "to": "N_R_L3_4",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.129753,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L3_4",
+   "name": "四中段(+1150m)运输大巷段5",
+   "from": "N_H_L3_4",
+   "to": "N_H_L3_5",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.086913,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L3_4",
+   "name": "四中段(+1150m)回风大巷段5",
+   "from": "N_R_L3_4",
+   "to": "N_R_L3_5",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.129769,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L3_5",
+   "name": "四中段(+1150m)运输大巷段6",
+   "from": "N_H_L3_5",
+   "to": "N_H_L3_6",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.086924,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L3_5",
+   "name": "四中段(+1150m)回风大巷段6",
+   "from": "N_R_L3_5",
+   "to": "N_R_L3_6",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.129785,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L3_6",
+   "name": "四中段(+1150m)运输大巷段7",
+   "from": "N_H_L3_6",
+   "to": "N_H_L3_7",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.086935,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L3_6",
+   "name": "四中段(+1150m)回风大巷段7",
+   "from": "N_R_L3_6",
+   "to": "N_R_L3_7",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.129801,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L3_7",
+   "name": "四中段(+1150m)运输大巷段8",
+   "from": "N_H_L3_7",
+   "to": "N_H_L3_8",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.086945,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L3_7",
+   "name": "四中段(+1150m)回风大巷段8",
+   "from": "N_R_L3_7",
+   "to": "N_R_L3_8",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.129817,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_AUX_L3",
+   "name": "副井四中段(+1150m)马头门",
+   "from": "N_AUX_L3",
+   "to": "N_H_L3_0",
+   "type": "station_drift",
+   "length": 95,
+   "area": 18.0,
+   "r": 0.074905,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_SKIP_L3",
+   "name": "主井四中段(+1150m)石门",
+   "from": "N_SKIP_L3",
+   "to": "N_H_L3_0",
+   "type": "station_drift",
+   "length": 115,
+   "area": 16.0,
+   "r": 0.130626,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_RAMP_L3",
+   "name": "斜坡道四中段(+1150m)联络巷",
+   "from": "N_RAMP_L3",
+   "to": "N_H_L3_0",
+   "type": "station_drift",
+   "length": 150,
+   "area": 18.0,
+   "r": 0.118392,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_RET_L3",
+   "name": "四中段(+1150m)回风石门",
+   "from": "N_R_L3_8",
+   "to": "N_RET_L3",
+   "type": "station_drift",
+   "length": 85,
+   "area": 18.0,
+   "r": 0.065985,
+   "regulable": true
+  },
+  {
+   "id": "E_CONN_W_L3",
+   "name": "四中段(+1150m)西端联络巷",
+   "from": "N_H_L3_0",
+   "to": "N_R_L3_0",
+   "type": "connector",
+   "length": 95,
+   "area": 12.0,
+   "r": 0.229382,
+   "regulable": true
+  },
+  {
+   "id": "E_CONN_E_L3",
+   "name": "四中段(+1150m)东端联络巷",
+   "from": "N_H_L3_8",
+   "to": "N_R_L3_8",
+   "type": "connector",
+   "length": 95,
+   "area": 12.0,
+   "r": 0.243229,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L3_B0",
+   "name": "四中段(+1150m)矿块1穿脉巷道",
+   "from": "N_H_L3_1",
+   "to": "N_P1_L3_B0",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.161352,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L3_B0",
+   "name": "四中段(+1150m)矿块1采场工作面",
+   "from": "N_P1_L3_B0",
+   "to": "N_P2_L3_B0",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.243081,
+   "regulable": false,
+   "faceId": "F_ST_3_0"
+  },
+  {
+   "id": "E_CR_L3_B0",
+   "name": "四中段(+1150m)矿块1切割联络巷",
+   "from": "N_P2_L3_B0",
+   "to": "N_P3_L3_B0",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.173011,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L3_B0",
+   "name": "四中段(+1150m)矿块1回风天井",
+   "from": "N_P3_L3_B0",
+   "to": "N_R_L3_1",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.507324,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L3_B1",
+   "name": "四中段(+1150m)矿块2穿脉巷道",
+   "from": "N_H_L3_2",
+   "to": "N_P1_L3_B1",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.161373,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L3_B1",
+   "name": "四中段(+1150m)矿块2采场工作面",
+   "from": "N_P1_L3_B1",
+   "to": "N_P2_L3_B1",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.243109,
+   "regulable": false,
+   "faceId": "F_ST_3_1"
+  },
+  {
+   "id": "E_CR_L3_B1",
+   "name": "四中段(+1150m)矿块2切割联络巷",
+   "from": "N_P2_L3_B1",
+   "to": "N_P3_L3_B1",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.173031,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L3_B1",
+   "name": "四中段(+1150m)矿块2回风天井",
+   "from": "N_P3_L3_B1",
+   "to": "N_R_L3_2",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.449891,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L3_B2",
+   "name": "四中段(+1150m)矿块3穿脉巷道",
+   "from": "N_H_L3_3",
+   "to": "N_P1_L3_B2",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.161393,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L3_B2",
+   "name": "四中段(+1150m)矿块3采场工作面",
+   "from": "N_P1_L3_B2",
+   "to": "N_P2_L3_B2",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.243137,
+   "regulable": false,
+   "faceId": "F_ST_3_2"
+  },
+  {
+   "id": "E_CR_L3_B2",
+   "name": "四中段(+1150m)矿块3切割联络巷",
+   "from": "N_P2_L3_B2",
+   "to": "N_P3_L3_B2",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.173051,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L3_B2",
+   "name": "四中段(+1150m)矿块3回风天井",
+   "from": "N_P3_L3_B2",
+   "to": "N_R_L3_3",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.449948,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L3_B3",
+   "name": "四中段(+1150m)矿块4穿脉巷道",
+   "from": "N_H_L3_4",
+   "to": "N_P1_L3_B3",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.161414,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L3_B3",
+   "name": "四中段(+1150m)矿块4采场工作面",
+   "from": "N_P1_L3_B3",
+   "to": "N_P2_L3_B3",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.243165,
+   "regulable": false,
+   "faceId": "F_ST_3_3"
+  },
+  {
+   "id": "E_CR_L3_B3",
+   "name": "四中段(+1150m)矿块4切割联络巷",
+   "from": "N_P2_L3_B3",
+   "to": "N_P3_L3_B3",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.173071,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L3_B3",
+   "name": "四中段(+1150m)矿块4回风天井",
+   "from": "N_P3_L3_B3",
+   "to": "N_R_L3_4",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.450006,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L3_B4",
+   "name": "四中段(+1150m)矿块5穿脉巷道",
+   "from": "N_H_L3_5",
+   "to": "N_P1_L3_B4",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.161434,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L3_B4",
+   "name": "四中段(+1150m)矿块5采场工作面",
+   "from": "N_P1_L3_B4",
+   "to": "N_P2_L3_B4",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.243193,
+   "regulable": false,
+   "faceId": "F_ST_3_4"
+  },
+  {
+   "id": "E_CR_L3_B4",
+   "name": "四中段(+1150m)矿块5切割联络巷",
+   "from": "N_P2_L3_B4",
+   "to": "N_P3_L3_B4",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.173091,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L3_B4",
+   "name": "四中段(+1150m)矿块5回风天井",
+   "from": "N_P3_L3_B4",
+   "to": "N_R_L3_5",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.450063,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L3_B5",
+   "name": "四中段(+1150m)矿块6穿脉巷道",
+   "from": "N_H_L3_6",
+   "to": "N_P1_L3_B5",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.161455,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L3_B5",
+   "name": "四中段(+1150m)矿块6采场工作面",
+   "from": "N_P1_L3_B5",
+   "to": "N_P2_L3_B5",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.243221,
+   "regulable": false,
+   "faceId": "F_ST_3_5"
+  },
+  {
+   "id": "E_CR_L3_B5",
+   "name": "四中段(+1150m)矿块6切割联络巷",
+   "from": "N_P2_L3_B5",
+   "to": "N_P3_L3_B5",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.173111,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L3_B5",
+   "name": "四中段(+1150m)矿块6回风天井",
+   "from": "N_P3_L3_B5",
+   "to": "N_R_L3_6",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.450121,
+   "regulable": true
+  },
+  {
+   "id": "E_DH_W_3",
+   "name": "四中段(+1150m)西部掘进巷道",
+   "from": "N_H_L3_0",
+   "to": "N_DF_W_3",
+   "type": "development",
+   "length": 140.0,
+   "area": 8.5,
+   "r": 0.947355,
+   "regulable": false,
+   "faceId": "F_DW_3"
+  },
+  {
+   "id": "E_DD_W_3",
+   "name": "四中段(+1150m)西部局扇风筒",
+   "from": "N_H_L3_0",
+   "to": "N_DF_W_3",
+   "type": "duct",
+   "length": 150.0,
+   "area": 0.8,
+   "r": 433.314858,
+   "regulable": false
+  },
+  {
+   "id": "E_DH_E_3",
+   "name": "四中段(+1150m)东部掘进巷道",
+   "from": "N_H_L3_8",
+   "to": "N_DF_E_3",
+   "type": "development",
+   "length": 120.0,
+   "area": 8.5,
+   "r": 0.822069,
+   "regulable": false,
+   "faceId": "F_DE_3"
+  },
+  {
+   "id": "E_DD_E_3",
+   "name": "四中段(+1150m)东部局扇风筒",
+   "from": "N_H_L3_8",
+   "to": "N_DF_E_3",
+   "type": "duct",
+   "length": 130.0,
+   "area": 0.8,
+   "r": 380.274113,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_AUX_4",
+   "name": "副井井身段-五中段(+1100m)",
+   "from": "N_AUX_L3",
+   "to": "N_AUX_L4",
+   "type": "intake_shaft",
+   "length": 52,
+   "area": 25.0,
+   "r": 0.01571,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_SKIP_4",
+   "name": "主井井身段-五中段(+1100m)",
+   "from": "N_SKIP_L3",
+   "to": "N_SKIP_L4",
+   "type": "intake_shaft",
+   "length": 52,
+   "area": 22.0,
+   "r": 0.022067,
+   "regulable": false
+  },
+  {
+   "id": "E_SH_RET_4",
+   "name": "回风井井身段-五中段(+1100m)",
+   "from": "N_RET_L3",
+   "to": "N_RET_L4",
+   "type": "return_shaft",
+   "length": 52,
+   "area": 26.0,
+   "r": 0.012404,
+   "regulable": false
+  },
+  {
+   "id": "E_HAUL_L4_0",
+   "name": "五中段(+1100m)运输大巷段1",
+   "from": "N_H_L4_0",
+   "to": "N_H_L4_1",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.088585,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L4_0",
+   "name": "五中段(+1100m)回风大巷段1",
+   "from": "N_R_L4_0",
+   "to": "N_R_L4_1",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.132283,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L4_1",
+   "name": "五中段(+1100m)运输大巷段2",
+   "from": "N_H_L4_1",
+   "to": "N_H_L4_2",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.088595,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L4_1",
+   "name": "五中段(+1100m)回风大巷段2",
+   "from": "N_R_L4_1",
+   "to": "N_R_L4_2",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.132299,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L4_2",
+   "name": "五中段(+1100m)运输大巷段3",
+   "from": "N_H_L4_2",
+   "to": "N_H_L4_3",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.088606,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L4_2",
+   "name": "五中段(+1100m)回风大巷段3",
+   "from": "N_R_L4_2",
+   "to": "N_R_L4_3",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.132315,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L4_3",
+   "name": "五中段(+1100m)运输大巷段4",
+   "from": "N_H_L4_3",
+   "to": "N_H_L4_4",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.088617,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L4_3",
+   "name": "五中段(+1100m)回风大巷段4",
+   "from": "N_R_L4_3",
+   "to": "N_R_L4_4",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.132331,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L4_4",
+   "name": "五中段(+1100m)运输大巷段5",
+   "from": "N_H_L4_4",
+   "to": "N_H_L4_5",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.088627,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L4_4",
+   "name": "五中段(+1100m)回风大巷段5",
+   "from": "N_R_L4_4",
+   "to": "N_R_L4_5",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.132347,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L4_5",
+   "name": "五中段(+1100m)运输大巷段6",
+   "from": "N_H_L4_5",
+   "to": "N_H_L4_6",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.088638,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L4_5",
+   "name": "五中段(+1100m)回风大巷段6",
+   "from": "N_R_L4_5",
+   "to": "N_R_L4_6",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.132363,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L4_6",
+   "name": "五中段(+1100m)运输大巷段7",
+   "from": "N_H_L4_6",
+   "to": "N_H_L4_7",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.088649,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L4_6",
+   "name": "五中段(+1100m)回风大巷段7",
+   "from": "N_R_L4_6",
+   "to": "N_R_L4_7",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.132379,
+   "regulable": true
+  },
+  {
+   "id": "E_HAUL_L4_7",
+   "name": "五中段(+1100m)运输大巷段8",
+   "from": "N_H_L4_7",
+   "to": "N_H_L4_8",
+   "type": "level_haulage",
+   "length": 110,
+   "area": 17.0,
+   "r": 0.088659,
+   "regulable": true
+  },
+  {
+   "id": "E_RET_L4_7",
+   "name": "五中段(+1100m)回风大巷段8",
+   "from": "N_R_L4_7",
+   "to": "N_R_L4_8",
+   "type": "level_return",
+   "length": 110,
+   "area": 15.0,
+   "r": 0.132395,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_AUX_L4",
+   "name": "副井五中段(+1100m)马头门",
+   "from": "N_AUX_L4",
+   "to": "N_H_L4_0",
+   "type": "station_drift",
+   "length": 95,
+   "area": 18.0,
+   "r": 0.074915,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_SKIP_L4",
+   "name": "主井五中段(+1100m)石门",
+   "from": "N_SKIP_L4",
+   "to": "N_H_L4_0",
+   "type": "station_drift",
+   "length": 115,
+   "area": 16.0,
+   "r": 0.130642,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_RAMP_L4",
+   "name": "斜坡道五中段(+1100m)联络巷",
+   "from": "N_RAMP_L4",
+   "to": "N_H_L4_0",
+   "type": "station_drift",
+   "length": 150,
+   "area": 18.0,
+   "r": 0.118407,
+   "regulable": true
+  },
+  {
+   "id": "E_ST_RET_L4",
+   "name": "五中段(+1100m)回风石门",
+   "from": "N_R_L4_8",
+   "to": "N_RET_L4",
+   "type": "station_drift",
+   "length": 85,
+   "area": 18.0,
+   "r": 0.065992,
+   "regulable": true
+  },
+  {
+   "id": "E_CONN_W_L4",
+   "name": "五中段(+1100m)西端联络巷",
+   "from": "N_H_L4_0",
+   "to": "N_R_L4_0",
+   "type": "connector",
+   "length": 95,
+   "area": 12.0,
+   "r": 0.229411,
+   "regulable": true
+  },
+  {
+   "id": "E_CONN_E_L4",
+   "name": "五中段(+1100m)东端联络巷",
+   "from": "N_H_L4_8",
+   "to": "N_R_L4_8",
+   "type": "connector",
+   "length": 95,
+   "area": 12.0,
+   "r": 0.243257,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L4_B0",
+   "name": "五中段(+1100m)矿块1穿脉巷道",
+   "from": "N_H_L4_1",
+   "to": "N_P1_L4_B0",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.163098,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L4_B0",
+   "name": "五中段(+1100m)矿块1采场工作面",
+   "from": "N_P1_L4_B0",
+   "to": "N_P2_L4_B0",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.245453,
+   "regulable": false,
+   "faceId": "F_ST_4_0"
+  },
+  {
+   "id": "E_CR_L4_B0",
+   "name": "五中段(+1100m)矿块1切割联络巷",
+   "from": "N_P2_L4_B0",
+   "to": "N_P3_L4_B0",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.174706,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L4_B0",
+   "name": "五中段(+1100m)矿块1回风天井",
+   "from": "N_P3_L4_B0",
+   "to": "N_R_L4_1",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.45472,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L4_B1",
+   "name": "五中段(+1100m)矿块2穿脉巷道",
+   "from": "N_H_L4_2",
+   "to": "N_P1_L4_B1",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.163119,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L4_B1",
+   "name": "五中段(+1100m)矿块2采场工作面",
+   "from": "N_P1_L4_B1",
+   "to": "N_P2_L4_B1",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.245481,
+   "regulable": false,
+   "faceId": "F_ST_4_1"
+  },
+  {
+   "id": "E_CR_L4_B1",
+   "name": "五中段(+1100m)矿块2切割联络巷",
+   "from": "N_P2_L4_B1",
+   "to": "N_P3_L4_B1",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.174725,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L4_B1",
+   "name": "五中段(+1100m)矿块2回风天井",
+   "from": "N_P3_L4_B1",
+   "to": "N_R_L4_2",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.454778,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L4_B2",
+   "name": "五中段(+1100m)矿块3穿脉巷道",
+   "from": "N_H_L4_3",
+   "to": "N_P1_L4_B2",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.16314,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L4_B2",
+   "name": "五中段(+1100m)矿块3采场工作面",
+   "from": "N_P1_L4_B2",
+   "to": "N_P2_L4_B2",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.245509,
+   "regulable": false,
+   "faceId": "F_ST_4_2"
+  },
+  {
+   "id": "E_CR_L4_B2",
+   "name": "五中段(+1100m)矿块3切割联络巷",
+   "from": "N_P2_L4_B2",
+   "to": "N_P3_L4_B2",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.174745,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L4_B2",
+   "name": "五中段(+1100m)矿块3回风天井",
+   "from": "N_P3_L4_B2",
+   "to": "N_R_L4_3",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.454835,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L4_B3",
+   "name": "五中段(+1100m)矿块4穿脉巷道",
+   "from": "N_H_L4_4",
+   "to": "N_P1_L4_B3",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.16316,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L4_B3",
+   "name": "五中段(+1100m)矿块4采场工作面",
+   "from": "N_P1_L4_B3",
+   "to": "N_P2_L4_B3",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.245536,
+   "regulable": false,
+   "faceId": "F_ST_4_3"
+  },
+  {
+   "id": "E_CR_L4_B3",
+   "name": "五中段(+1100m)矿块4切割联络巷",
+   "from": "N_P2_L4_B3",
+   "to": "N_P3_L4_B3",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.174765,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L4_B3",
+   "name": "五中段(+1100m)矿块4回风天井",
+   "from": "N_P3_L4_B3",
+   "to": "N_R_L4_4",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.454892,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L4_B4",
+   "name": "五中段(+1100m)矿块5穿脉巷道",
+   "from": "N_H_L4_5",
+   "to": "N_P1_L4_B4",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.163181,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L4_B4",
+   "name": "五中段(+1100m)矿块5采场工作面",
+   "from": "N_P1_L4_B4",
+   "to": "N_P2_L4_B4",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.245564,
+   "regulable": false,
+   "faceId": "F_ST_4_4"
+  },
+  {
+   "id": "E_CR_L4_B4",
+   "name": "五中段(+1100m)矿块5切割联络巷",
+   "from": "N_P2_L4_B4",
+   "to": "N_P3_L4_B4",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.174785,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L4_B4",
+   "name": "五中段(+1100m)矿块5回风天井",
+   "from": "N_P3_L4_B4",
+   "to": "N_R_L4_5",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.45495,
+   "regulable": true
+  },
+  {
+   "id": "E_XC_L4_B5",
+   "name": "五中段(+1100m)矿块6穿脉巷道",
+   "from": "N_H_L4_6",
+   "to": "N_P1_L4_B5",
+   "type": "crosscut",
+   "length": 55,
+   "area": 11.0,
+   "r": 0.163201,
+   "regulable": true
+  },
+  {
+   "id": "E_WF_L4_B5",
+   "name": "五中段(+1100m)矿块6采场工作面",
+   "from": "N_P1_L4_B5",
+   "to": "N_P2_L4_B5",
+   "type": "stope_face",
+   "length": 42,
+   "area": 9.0,
+   "r": 0.245592,
+   "regulable": false,
+   "faceId": "F_ST_4_5"
+  },
+  {
+   "id": "E_CR_L4_B5",
+   "name": "五中段(+1100m)矿块6切割联络巷",
+   "from": "N_P2_L4_B5",
+   "to": "N_P3_L4_B5",
+   "type": "cut_roadway",
+   "length": 30,
+   "area": 9.0,
+   "r": 0.174805,
+   "regulable": true
+  },
+  {
+   "id": "E_RS_L4_B5",
+   "name": "五中段(+1100m)矿块6回风天井",
+   "from": "N_P3_L4_B5",
+   "to": "N_R_L4_6",
+   "type": "return_raise",
+   "length": 48,
+   "area": 7.5,
+   "r": 0.455007,
+   "regulable": true
+  },
+  {
+   "id": "E_DH_W_4",
+   "name": "五中段(+1100m)西部掘进巷道",
+   "from": "N_H_L4_0",
+   "to": "N_DF_W_4",
+   "type": "development",
+   "length": 140.0,
+   "area": 8.5,
+   "r": 0.947469,
+   "regulable": false,
+   "faceId": "F_DW_4"
+  },
+  {
+   "id": "E_DD_W_4",
+   "name": "五中段(+1100m)西部局扇风筒",
+   "from": "N_H_L4_0",
+   "to": "N_DF_W_4",
+   "type": "duct",
+   "length": 150.0,
+   "area": 0.8,
+   "r": 433.368417,
+   "regulable": false
+  },
+  {
+   "id": "E_DH_E_4",
+   "name": "五中段(+1100m)东部掘进巷道",
+   "from": "N_H_L4_8",
+   "to": "N_DF_E_4",
+   "type": "development",
+   "length": 120.0,
+   "area": 8.5,
+   "r": 0.822168,
+   "regulable": false,
+   "faceId": "F_DE_4"
+  },
+  {
+   "id": "E_DD_E_4",
+   "name": "五中段(+1100m)东部局扇风筒",
+   "from": "N_H_L4_8",
+   "to": "N_DF_E_4",
+   "type": "duct",
+   "length": 130.0,
+   "area": 0.8,
+   "r": 380.32053,
+   "regulable": false
+  }
+ ],
+ "fans": [
+  {
+   "id": "F_MAIN_1",
+   "name": "1#主扇（FKZ-No.24 轴流，虚构）",
+   "edgeId": "E_FAN_MAIN",
+   "motorPowerKw": 630,
+   "curve": {
+    "c0": 4073.0,
+    "c1": -1.8,
+    "c2": -0.03,
+    "eta": 0.8,
+    "qMin": 60,
+    "qMax": 210
+   },
+   "reverseCurve": {
+    "c0": 3460.0,
+    "c1": -1.5,
+    "c2": -0.0255,
+    "eta": 0.74,
+    "qMin": 60,
+    "qMax": 210
+   }
+  },
+  {
+   "id": "F_AUX_W_0",
+   "name": "一中段(+1300m)西部掘进局扇(2×11kW虚构)",
+   "edgeId": "E_DD_W_0",
+   "motorPowerKw": 11.0,
+   "curve": {
+    "c0": 10996.5,
+    "c1": -180.0,
+    "c2": 0.0,
+    "eta": 0.7,
+    "qMin": 0.3,
+    "qMax": 9.0
+   }
+  },
+  {
+   "id": "F_AUX_E_0",
+   "name": "一中段(+1300m)东部掘进局扇(2×11kW虚构)",
+   "edgeId": "E_DD_E_0",
+   "motorPowerKw": 11.0,
+   "curve": {
+    "c0": 6169.65,
+    "c1": -180.0,
+    "c2": 0.0,
+    "eta": 0.7,
+    "qMin": 0.3,
+    "qMax": 9.0
+   }
+  },
+  {
+   "id": "F_AUX_W_1",
+   "name": "二中段(+1250m)西部掘进局扇(2×11kW虚构)",
+   "edgeId": "E_DD_W_1",
+   "motorPowerKw": 11.0,
+   "curve": {
+    "c0": 17860.59,
+    "c1": -180.0,
+    "c2": 0.0,
+    "eta": 0.7,
+    "qMin": 0.3,
+    "qMax": 9.0
+   }
+  },
+  {
+   "id": "F_AUX_E_1",
+   "name": "二中段(+1250m)东部掘进局扇(2×11kW虚构)",
+   "edgeId": "E_DD_E_1",
+   "motorPowerKw": 11.0,
+   "curve": {
+    "c0": 12602.92,
+    "c1": -180.0,
+    "c2": 0.0,
+    "eta": 0.7,
+    "qMin": 0.3,
+    "qMax": 9.0
+   }
+  },
+  {
+   "id": "F_AUX_W_2",
+   "name": "三中段(+1200m)西部掘进局扇(2×11kW虚构)",
+   "edgeId": "E_DD_W_2",
+   "motorPowerKw": 11.0,
+   "curve": {
+    "c0": 10999.01,
+    "c1": -180.0,
+    "c2": 0.0,
+    "eta": 0.7,
+    "qMin": 0.3,
+    "qMax": 9.0
+   }
+  },
+  {
+   "id": "F_AUX_E_2",
+   "name": "三中段(+1200m)东部掘进局扇(2×11kW虚构)",
+   "edgeId": "E_DD_E_2",
+   "motorPowerKw": 11.0,
+   "curve": {
+    "c0": 21305.41,
+    "c1": -180.0,
+    "c2": 0.0,
+    "eta": 0.7,
+    "qMin": 0.3,
+    "qMax": 9.0
+   }
+  },
+  {
+   "id": "F_AUX_W_3",
+   "name": "四中段(+1150m)西部掘进局扇(2×11kW虚构)",
+   "edgeId": "E_DD_W_3",
+   "motorPowerKw": 11.0,
+   "curve": {
+    "c0": 17864.73,
+    "c1": -180.0,
+    "c2": 0.0,
+    "eta": 0.7,
+    "qMin": 0.3,
+    "qMax": 9.0
+   }
+  },
+  {
+   "id": "F_AUX_E_3",
+   "name": "四中段(+1150m)东部掘进局扇(2×11kW虚构)",
+   "edgeId": "E_DD_E_3",
+   "motorPowerKw": 11.0,
+   "curve": {
+    "c0": 6171.66,
+    "c1": -180.0,
+    "c2": 0.0,
+    "eta": 0.7,
+    "qMin": 0.3,
+    "qMax": 9.0
+   }
+  },
+  {
+   "id": "F_AUX_W_4",
+   "name": "五中段(+1100m)西部掘进局扇(2×11kW虚构)",
+   "edgeId": "E_DD_W_4",
+   "motorPowerKw": 11.0,
+   "curve": {
+    "c0": 11001.51,
+    "c1": -180.0,
+    "c2": 0.0,
+    "eta": 0.7,
+    "qMin": 0.3,
+    "qMax": 9.0
+   }
+  },
+  {
+   "id": "F_AUX_E_4",
+   "name": "五中段(+1100m)东部掘进局扇(2×11kW虚构)",
+   "edgeId": "E_DD_E_4",
+   "motorPowerKw": 11.0,
+   "curve": {
+    "c0": 12607.17,
+    "c1": -180.0,
+    "c2": 0.0,
+    "eta": 0.7,
+    "qMin": 0.3,
+    "qMax": 9.0
+   }
+  }
+ ],
+ "faces": [
+  {
+   "id": "F_ST_0_0",
+   "name": "一中段(+1300m) 1号采场",
+   "edgeId": "E_WF_L0_B0",
+   "kind": "stope",
+   "workers": 8,
+   "blastKg": 22.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 0.0
+  },
+  {
+   "id": "F_ST_0_1",
+   "name": "一中段(+1300m) 2号采场",
+   "edgeId": "E_WF_L0_B1",
+   "kind": "stope",
+   "workers": 9,
+   "blastKg": 30.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 55.0
+  },
+  {
+   "id": "F_ST_0_2",
+   "name": "一中段(+1300m) 3号采场",
+   "edgeId": "E_WF_L0_B2",
+   "kind": "stope",
+   "workers": 11,
+   "blastKg": 42.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 100.0
+  },
+  {
+   "id": "F_ST_0_3",
+   "name": "一中段(+1300m) 4号采场",
+   "edgeId": "E_WF_L0_B3",
+   "kind": "stope",
+   "workers": 13,
+   "blastKg": 52.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 130.0
+  },
+  {
+   "id": "F_ST_0_4",
+   "name": "一中段(+1300m) 5号采场",
+   "edgeId": "E_WF_L0_B4",
+   "kind": "stope",
+   "workers": 7,
+   "blastKg": 52.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 0.0
+  },
+  {
+   "id": "F_ST_0_5",
+   "name": "一中段(+1300m) 6号采场",
+   "edgeId": "E_WF_L0_B5",
+   "kind": "stope",
+   "workers": 10,
+   "blastKg": 34.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 90.0
+  },
+  {
+   "id": "F_DW_0",
+   "name": "一中段(+1300m)西部掘进工作面",
+   "edgeId": "E_DH_W_0",
+   "kind": "development",
+   "workers": 10,
+   "blastKg": 20.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 70.0
+  },
+  {
+   "id": "F_DE_0",
+   "name": "一中段(+1300m)东部掘进工作面",
+   "edgeId": "E_DH_E_0",
+   "kind": "development",
+   "workers": 9,
+   "blastKg": 16.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 55.0
+  },
+  {
+   "id": "F_ST_1_0",
+   "name": "二中段(+1250m) 1号采场",
+   "edgeId": "E_WF_L1_B0",
+   "kind": "stope",
+   "workers": 9,
+   "blastKg": 26.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 0.0
+  },
+  {
+   "id": "F_ST_1_1",
+   "name": "二中段(+1250m) 2号采场",
+   "edgeId": "E_WF_L1_B1",
+   "kind": "stope",
+   "workers": 10,
+   "blastKg": 34.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 65.0
+  },
+  {
+   "id": "F_ST_1_2",
+   "name": "二中段(+1250m) 3号采场",
+   "edgeId": "E_WF_L1_B2",
+   "kind": "stope",
+   "workers": 12,
+   "blastKg": 46.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 110.0
+  },
+  {
+   "id": "F_ST_1_3",
+   "name": "二中段(+1250m) 4号采场",
+   "edgeId": "E_WF_L1_B3",
+   "kind": "stope",
+   "workers": 14,
+   "blastKg": 40.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 140.0
+  },
+  {
+   "id": "F_ST_1_4",
+   "name": "二中段(+1250m) 5号采场",
+   "edgeId": "E_WF_L1_B4",
+   "kind": "stope",
+   "workers": 8,
+   "blastKg": 56.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 0.0
+  },
+  {
+   "id": "F_ST_1_5",
+   "name": "二中段(+1250m) 6号采场",
+   "edgeId": "E_WF_L1_B5",
+   "kind": "stope",
+   "workers": 11,
+   "blastKg": 38.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 100.0
+  },
+  {
+   "id": "F_DW_1",
+   "name": "二中段(+1250m)西部掘进工作面",
+   "edgeId": "E_DH_W_1",
+   "kind": "development",
+   "workers": 11,
+   "blastKg": 26.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 90.0
+  },
+  {
+   "id": "F_DE_1",
+   "name": "二中段(+1250m)东部掘进工作面",
+   "edgeId": "E_DH_E_1",
+   "kind": "development",
+   "workers": 10,
+   "blastKg": 24.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 80.0
+  },
+  {
+   "id": "F_ST_2_0",
+   "name": "三中段(+1200m) 1号采场",
+   "edgeId": "E_WF_L2_B0",
+   "kind": "stope",
+   "workers": 10,
+   "blastKg": 30.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 0.0
+  },
+  {
+   "id": "F_ST_2_1",
+   "name": "三中段(+1200m) 2号采场",
+   "edgeId": "E_WF_L2_B1",
+   "kind": "stope",
+   "workers": 11,
+   "blastKg": 38.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 55.0
+  },
+  {
+   "id": "F_ST_2_2",
+   "name": "三中段(+1200m) 3号采场",
+   "edgeId": "E_WF_L2_B2",
+   "kind": "stope",
+   "workers": 13,
+   "blastKg": 34.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 100.0
+  },
+  {
+   "id": "F_ST_2_3",
+   "name": "三中段(+1200m) 4号采场",
+   "edgeId": "E_WF_L2_B3",
+   "kind": "stope",
+   "workers": 15,
+   "blastKg": 44.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 130.0
+  },
+  {
+   "id": "F_ST_2_4",
+   "name": "三中段(+1200m) 5号采场",
+   "edgeId": "E_WF_L2_B4",
+   "kind": "stope",
+   "workers": 9,
+   "blastKg": 60.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 0.0
+  },
+  {
+   "id": "F_ST_2_5",
+   "name": "三中段(+1200m) 6号采场",
+   "edgeId": "E_WF_L2_B5",
+   "kind": "stope",
+   "workers": 12,
+   "blastKg": 42.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 90.0
+  },
+  {
+   "id": "F_DW_2",
+   "name": "三中段(+1200m)西部掘进工作面",
+   "edgeId": "E_DH_W_2",
+   "kind": "development",
+   "workers": 12,
+   "blastKg": 32.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 70.0
+  },
+  {
+   "id": "F_DE_2",
+   "name": "三中段(+1200m)东部掘进工作面",
+   "edgeId": "E_DH_E_2",
+   "kind": "development",
+   "workers": 11,
+   "blastKg": 32.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 105.0
+  },
+  {
+   "id": "F_ST_3_0",
+   "name": "四中段(+1150m) 1号采场",
+   "edgeId": "E_WF_L3_B0",
+   "kind": "stope",
+   "workers": 8,
+   "blastKg": 34.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 0.0
+  },
+  {
+   "id": "F_ST_3_1",
+   "name": "四中段(+1150m) 2号采场",
+   "edgeId": "E_WF_L3_B1",
+   "kind": "stope",
+   "workers": 9,
+   "blastKg": 26.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 65.0
+  },
+  {
+   "id": "F_ST_3_2",
+   "name": "四中段(+1150m) 3号采场",
+   "edgeId": "E_WF_L3_B2",
+   "kind": "stope",
+   "workers": 11,
+   "blastKg": 38.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 110.0
+  },
+  {
+   "id": "F_ST_3_3",
+   "name": "四中段(+1150m) 4号采场",
+   "edgeId": "E_WF_L3_B3",
+   "kind": "stope",
+   "workers": 13,
+   "blastKg": 48.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 140.0
+  },
+  {
+   "id": "F_ST_3_4",
+   "name": "四中段(+1150m) 5号采场",
+   "edgeId": "E_WF_L3_B4",
+   "kind": "stope",
+   "workers": 7,
+   "blastKg": 64.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 0.0
+  },
+  {
+   "id": "F_ST_3_5",
+   "name": "四中段(+1150m) 6号采场",
+   "edgeId": "E_WF_L3_B5",
+   "kind": "stope",
+   "workers": 10,
+   "blastKg": 30.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 100.0
+  },
+  {
+   "id": "F_DW_3",
+   "name": "四中段(+1150m)西部掘进工作面",
+   "edgeId": "E_DH_W_3",
+   "kind": "development",
+   "workers": 13,
+   "blastKg": 20.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 90.0
+  },
+  {
+   "id": "F_DE_3",
+   "name": "四中段(+1150m)东部掘进工作面",
+   "edgeId": "E_DH_E_3",
+   "kind": "development",
+   "workers": 12,
+   "blastKg": 40.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 55.0
+  },
+  {
+   "id": "F_ST_4_0",
+   "name": "五中段(+1100m) 1号采场",
+   "edgeId": "E_WF_L4_B0",
+   "kind": "stope",
+   "workers": 9,
+   "blastKg": 22.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 0.0
+  },
+  {
+   "id": "F_ST_4_1",
+   "name": "五中段(+1100m) 2号采场",
+   "edgeId": "E_WF_L4_B1",
+   "kind": "stope",
+   "workers": 10,
+   "blastKg": 30.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 55.0
+  },
+  {
+   "id": "F_ST_4_2",
+   "name": "五中段(+1100m) 3号采场",
+   "edgeId": "E_WF_L4_B2",
+   "kind": "stope",
+   "workers": 12,
+   "blastKg": 42.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 100.0
+  },
+  {
+   "id": "F_ST_4_3",
+   "name": "五中段(+1100m) 4号采场",
+   "edgeId": "E_WF_L4_B3",
+   "kind": "stope",
+   "workers": 14,
+   "blastKg": 52.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 130.0
+  },
+  {
+   "id": "F_ST_4_4",
+   "name": "五中段(+1100m) 5号采场",
+   "edgeId": "E_WF_L4_B4",
+   "kind": "stope",
+   "workers": 8,
+   "blastKg": 52.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 0.0
+  },
+  {
+   "id": "F_ST_4_5",
+   "name": "五中段(+1100m) 6号采场",
+   "edgeId": "E_WF_L4_B5",
+   "kind": "stope",
+   "workers": 11,
+   "blastKg": 34.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 90.0
+  },
+  {
+   "id": "F_DW_4",
+   "name": "五中段(+1100m)西部掘进工作面",
+   "edgeId": "E_DH_W_4",
+   "kind": "development",
+   "workers": 10,
+   "blastKg": 26.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 70.0
+  },
+  {
+   "id": "F_DE_4",
+   "name": "五中段(+1100m)东部掘进工作面",
+   "edgeId": "E_DH_E_4",
+   "kind": "development",
+   "workers": 8,
+   "blastKg": 16.0,
+   "blastVentMinutes": 25.0,
+   "dieselKw": 80.0
+  }
+ ]
+}

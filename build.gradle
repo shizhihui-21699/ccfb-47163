@@ -1,0 +1,61 @@
+// 青岭铁矿通风网络解算服务 —— 零外部依赖（仅 JDK）。
+// 也可直接使用 ./build.sh（固定 Homebrew OpenJDK 17）编译并运行自检。
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.qingling'
+version = '1.0.0'
+
+repositories {
+    // 本项目无任何外部依赖；保留仓库声明以便后续扩展。
+    mavenCentral()
+}
+
+java {
+    // 用运行 Gradle 的 JDK（17+）交叉编译到 Java 17 字节码；
+    // 主验证路径是 ./build.sh（显式使用 Homebrew OpenJDK 17）。
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+compileTestJava {
+    options.encoding = 'UTF-8'
+}
+
+application {
+    mainClass = 'com.qingling.vent.Main'
+}
+
+// 将虚构矿数据打包进 classpath（Main/SelfTest 在文件路径缺失时回退到 /data/...）
+tasks.register('copyMineData', Copy) {
+    from 'data'
+    into layout.buildDirectory.dir('resources/main/data')
+}
+processResources.dependsOn copyMineData
+
+// 零依赖自检（自带 main 与断言，不依赖 JUnit）
+tasks.register('selfTest', JavaExec) {
+    group = 'verification'
+    description = '运行 62 项自检（公式/解析解/大数据集/优化/反风/HTTP）'
+    classpath = sourceSets.main.output + sourceSets.test.output
+    mainClass = 'com.qingling.vent.SelfTest'
+    workingDir = projectDir
+    jvmArgs '-Dfile.encoding=UTF-8'
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('selfTest')
+}
+
+// 用法：gradle run --args='demo'   或   gradle run --args='serve 8080'
+tasks.named('run') {
+    workingDir = projectDir
+    jvmArgs '-Dfile.encoding=UTF-8'
+}

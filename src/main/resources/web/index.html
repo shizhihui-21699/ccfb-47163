@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青岭铁矿 · 通风网络解算与调风服务</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2733; --muted:#66788a; --line:#dde4ec;
+    --accent:#1457a8; --accent2:#0e7c86; --ok:#1a8a4c; --bad:#c62828; --warn:#b26a00;
+    --win:#d81b60; --face:#ef6c00; --fan:#6a1b9a;
+    --shadow:0 1px 3px rgba(20,40,70,.08),0 4px 14px rgba(20,40,70,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(120deg,#0d3b73,#1457a8 60%,#0e7c86);color:#fff;padding:18px 22px}
+  header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.5px}
+  header .sub{opacity:.85;margin-top:4px;font-size:13px}
+  .wrap{max-width:1320px;margin:0 auto;padding:16px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+  .card .k{color:var(--muted);font-size:12px}
+  .card .v{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+  .card .u{font-size:12px;color:var(--muted);font-weight:400}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+         padding:16px 18px;margin:14px 0}
+  .panel h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .panel h2 .tag{font-size:11px;font-weight:500;color:#fff;background:var(--accent);border-radius:10px;padding:2px 9px}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  button{appearance:none;border:0;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:600;
+         background:var(--accent);color:#fff;cursor:pointer;transition:transform .05s,opacity .2s}
+  button:hover{opacity:.92} button:active{transform:translateY(1px)} button:disabled{opacity:.5;cursor:wait}
+  button.sec{background:#e8eef6;color:var(--accent)}
+  button.alt{background:var(--accent2)}
+  .hint{color:var(--muted);font-size:12px}
+  .grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+  @media (max-width:980px){.grid2{grid-template-columns:1fr}}
+  .svgbox{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fbfcfe;max-height:720px}
+  svg.net{display:block;min-width:760px;width:100%;height:auto}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  .tblwrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}
+  th,td{padding:6px 9px;border-bottom:1px solid #eef2f7;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child,th.l,td.l{text-align:left;white-space:normal}
+  thead th{position:sticky;top:0;background:#f0f4fa;color:#33475f;z-index:1}
+  tr:hover td{background:#f8fbff}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+  .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700}
+  .pill.ok{background:#e3f5ea;color:var(--ok)} .pill.bad{background:#fde8e8;color:var(--bad)}
+  .pill.feas{background:#e3f5ea;color:var(--ok)} .pill.no{background:#fdf3e2;color:var(--warn)}
+  .schemes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+  .scheme{border:1.5px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#fff;transition:border-color .15s,box-shadow .15s}
+  .scheme:hover{border-color:var(--accent)} .scheme.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(20,87,168,.12)}
+  .scheme .p{font-weight:700;font-size:15px} .scheme .d{color:var(--muted);font-size:12px;margin:4px 0 8px;min-height:32px}
+  .scheme .row{display:flex;justify-content:space-between;font-size:12.5px;margin-top:3px}
+  .statline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .stat{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .stat .k{font-size:12px;color:var(--muted)} .stat .v{font-size:18px;font-weight:700}
+  #msg{font-size:13px;color:var(--warn);min-height:20px;margin:6px 0}
+  canvas.chart{width:100%;height:360px;background:#fff;border:1px solid var(--line);border-radius:8px}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+  .win-mark{cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>⛏ 青岭铁矿 · 井下通风网络解算与调节风窗优化服务</h1>
+  <div class="sub">虚构中型金属矿山数据（219 节点 / 278 分支 / 40 工作面）· 节点平衡 + 回路闭合迭代解算 · 三因素需风 · 风窗优化 · 反风演习</div>
+</header>
+
+<div class="wrap">
+  <div id="msg"></div>
+  <div class="cards" id="topCards"></div>
+
+  <div class="panel">
+    <h2>① 网络解算与主扇工作点
+      <span class="tag">回路牛顿迭代</span>
+      <span class="hint" id="solveMeta"></span>
+    </h2>
+    <div class="bar">
+      <button id="btnBaseline">重新基线解算（含特性曲线扫描）</button>
+      <button id="btnOpt" class="alt">运行调节风窗优化（4 套方案）</button>
+      <button id="btnReverse" class="sec">反风演习解算</button>
+      <span class="hint">数据来源：GET /api/mine · POST /api/solve · /api/optimize · /api/reverse</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="svgbox"><svg class="net" id="netSvg" viewBox="0 0 1400 1380" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <div class="legend">
+          <span><i style="background:hsl(210,70%,45%)"></i>小风量</span>
+          <span><i style="background:hsl(0,75%,50%)"></i>大风量</span>
+          <span><i style="background:var(--face);height:6px"></i>采掘工作面分支</span>
+          <span><i style="background:var(--win);width:12px;height:12px;transform:rotate(45deg)"></i>调节风窗</span>
+          <span><i style="background:var(--fan);width:12px;height:12px;border-radius:50%"></i>主扇</span>
+        </div>
+      </div>
+      <div>
+        <canvas class="chart" id="chart"></canvas>
+        <div id="reversePanel" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>② 工作面需风量（人数 / 炸药量 / 柴油功率取最大值）与实测达标
+      <span class="tag" id="faceTag"></span>
+    </h2>
+    <div class="tblwrap">
+      <table id="faceTable">
+        <thead><tr>
+          <th class="l">工作面</th><th>类型</th><th>人数</th><th>炸药kg</th><th>柴油kW</th>
+          <th>Q人</th><th>Q药</th><th>Q柴</th><th>目标 m³/s</th>
+          <th>基线实测</th><th>方案实测</th><th>状态</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" id="schemePanel" style="display:none">
+    <h2>③ 调节风窗方案（方案不唯一，按主扇轴功率排序）</h2>
+    <div class="schemes" id="schemeCards"></div>
+    <div id="schemeDetail" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<footer>Ventilation Service · Java 17 + JDK HttpServer 零外部依赖 · 数据为算法验证用虚构矿山</footer>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const msg = (t, isErr) => { const m = $("#msg"); m.textContent = t || ""; m.style.color = isErr ? "var(--bad)" : "var(--warn)"; };
+const fmt = (v, d=2) => (v==null||isNaN(v)) ? "—" : Number(v).toFixed(d);
+const esc = s => String(s??"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let mine = null, baseline = null, opt = null, selected = -1, regulated = null, rev = null;
+
+async function api(path, opts){
+  const r = await fetch(path, opts);
+  if(!r.ok){ let t=""; try{ t=(await r.json()).error; }catch(e){} throw new Error(path+" -> "+r.status+" "+t); }
+  return r.json();
+}
+const post = (path, body) => api(path, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body||{})});
+
+// ---------- 顶部卡片 ----------
+function renderTopCards(){
+  const f = baseline && baseline.fanPoints.find(p=>p.fanId===mine.fans[0].id) || baseline?.fanPoints[0];
+  const met = baseline ? `${baseline.faceMetCount}/${baseline.faceTotalCount}` : "—";
+  $("#topCards").innerHTML = `
+    <div class="card"><div class="k">网络规模</div><div class="v">${mine.counts.edges}<span class="u"> 分支 / ${mine.counts.nodes} 节点</span></div></div>
+    <div class="card"><div class="k">独立回路 / 最大闭合残差</div><div class="v" style="font-size:18px">${baseline?baseline.loopCount:"—"} <span class="u">/ ${baseline?fmt(baseline.maxLoopResidualPa,1)+" Pa":"—"}</span></div></div>
+    <div class="card"><div class="k">主扇工作点 Q / H</div><div class="v">${f?fmt(f.flowM3s,1):"—"}<span class="u"> m³/s · ${f?fmt(f.headPa,0):"—"} Pa</span></div></div>
+    <div class="card"><div class="k">主扇轴功率</div><div class="v">${f?fmt(f.shaftPowerKw,1):"—"}<span class="u"> kW (η=${f?fmt(f.efficiency,2):"—"})</span></div></div>
+    <div class="card"><div class="k">基线工作面达标</div><div class="v" style="color:${baseline&&baseline.faceMetCount===baseline.faceTotalCount?"var(--ok)":"var(--bad)"}">${met}</div></div>
+    <div class="card"><div class="k">解算状态</div><div class="v" style="font-size:18px;color:${baseline?.converged?"var(--ok)":"var(--bad)"}">${baseline? (baseline.converged?"收敛 ✓":"未收敛 ✗"):"—"}</div></div>`;
+  $("#solveMeta").textContent = baseline ? `方法 ${baseline.method} · ${baseline.iterations} 次迭代 · ${baseline.elapsedMs} ms · 节点平衡残差 ${baseline.maxNodeBalance.toExponential(1)}` : "";
+}
+
+// ---------- 网络 SVG ----------
+function flowMap(solve){ const m={}; (solve?.flows||[]).forEach(f=>m[f.edgeId]=f.q); return m; }
+function renderNetwork(solve, windows){
+  const svg = $("#netSvg"); svg.innerHTML = "";
+  const NS = "http://www.w3.org/2000/svg";
+  const qm = flowMap(solve);
+  const winSet = new Map((windows||[]).map(w=>[w.edgeId,w]));
+  const mk = (tag, attrs, parent=svg) => { const el=document.createElementNS(NS,tag); for(const k in attrs) el.setAttribute(k,attrs[k]); parent.appendChild(el); return el; };
+
+  // 边
+  for(const e of mine.edges){
+    const q = qm[e.id] ?? 0; const aq = Math.abs(q);
+    const t = Math.min(1, aq/60);
+    const hue = 210 - t*210;
+    const w = e.faceId ? 4.2 : 0.7 + Math.min(5.5, aq/9);
+    const color = e.faceId ? "var(--face)" : `hsl(${hue},72%,${42+t*8}%)`;
+    const line = mk("line",{x1:e.x1,y1:e.y1,x2:e.x2,y2:e.y2,stroke:color,"stroke-width":w,
+      "stroke-linecap":"round", opacity: e.faceId?0.95:0.85});
+    const ti = document.createElementNS(NS,"title");
+    ti.textContent = `${e.id} ${e.name}\n${e.type} R=${fmt(e.r,4)} S=${e.areaM2}m²\nQ=${fmt(q,2)} m³/s${winSet.has(e.id)?"\n🔴 调节风窗 "+fmt(winSet.get(e.id).openingAreaM2,2)+" m²":""}`;
+    line.appendChild(ti);
+  }
+  // 风窗标记（菱形）
+  for(const [eid,w] of winSet){
+    const e = mine.edges.find(x=>x.id===eid); if(!e) continue;
+    const mx=(e.x1+e.x2)/2, my=(e.y1+e.y2)/2, s=9;
+    const d = `M${mx},${my-s} L${mx+s},${my} L${mx},${my+s} L${mx-s},${my} Z`;
+    const p = mk("path",{d,fill:"var(--win)",stroke:"#fff","stroke-width":1.5,class:"win-mark"});
+    const ti=document.createElementNS(NS,"title"); ti.textContent=`调节风窗 ${eid}：开口 ${fmt(w.openingAreaM2,2)} m²，附加 R=${fmt(w.addedResistance,3)}`; p.appendChild(ti);
+  }
+  // 节点
+  for(const n of mine.nodes){
+    let r=2.2, fill="#9fb0c0";
+    if(n.kind==="atmosphere"){r=7;fill="var(--ok)";}
+    else if(n.kind==="surface"){r=5.5;fill="var(--fan)";}
+    else if(n.kind==="face"){r=4;fill="var(--face)";}
+    else if(n.kind==="shaft_station"){r=3.2;fill="#5b70a8";}
+    mk("circle",{cx:n.x,cy:n.y,r,fill,opacity:.9});
+    if(n.kind==="atmosphere"||n.kind==="surface"){
+      const t=mk("text",{x:n.x+8,y:n.y-8,"font-size":13,"font-weight":700,fill:"#233"});
+      t.textContent=n.name;
+    }
+  }
+  // 中段标签
+  for(const n of mine.nodes){
+    if(n.id && n.id.startsWith("N_H_L") && n.id.endsWith("_0")){
+      const t=mk("text",{x:n.x-10,y:n.y-12,"font-size":11,fill:"#7a8aa0","text-anchor":"end"});
+      t.textContent=n.name.replace("运输大巷节点0","");
+    }
+  }
+}
+
+// ---------- 曲线 canvas ----------
+function drawChart(){
+  const cv=$("#chart"), ctx=cv.getContext("2d");
+  const W=cv.clientWidth||720, H=360; cv.width=W*devicePixelRatio; cv.height=H*devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  ctx.clearRect(0,0,W,H);
+  const pad={l:58,r:18,t:18,b:42}, pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;
+  const fan = mine.fans[0].curve;
+  const qMax=220, hMax=5200;
+  const X=q=>pad.l+q/qMax*pw, Y=h=>pad.t+ph-(h/hMax)*ph;
+  ctx.strokeStyle="#dfe6ee"; ctx.fillStyle="#5a6b7d"; ctx.font="11px sans-serif"; ctx.lineWidth=1;
+  for(let h=0;h<=hMax;h+=1000){ ctx.beginPath();ctx.moveTo(pad.l,Y(h));ctx.lineTo(W-pad.r,Y(h));ctx.stroke();
+    ctx.fillText(h,6,Y(h)+4); }
+  for(let q=0;q<=qMax;q+=40){ ctx.beginPath();ctx.moveTo(X(q),pad.t);ctx.lineTo(X(q),pad.t+ph);ctx.stroke();
+    ctx.fillText(q,X(q)-8,H-18); }
+  ctx.strokeStyle="#33475f"; ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+ph);ctx.lineTo(W-pad.r,pad.t+ph);ctx.stroke();
+  ctx.fillText("风压 H (Pa)",12,pad.t+8); ctx.fillText("风量 Q (m³/s)",W/2-40,H-4);
+  // 风机曲线
+  ctx.strokeStyle="#6a1b9a"; ctx.lineWidth=2.4; ctx.beginPath();
+  for(let q=0;q<=fan.qMax;q+=2){ const h=fan.c0+fan.c1*q+fan.c2*q*q; if(h<0)break; q===0?ctx.moveTo(X(q),Y(h)):ctx.lineTo(X(q),Y(h)); }
+  ctx.stroke();
+  // 系统曲线
+  const sc = baseline?.systemCurve?.points||[];
+  if(sc.length){
+    ctx.strokeStyle="#1457a8"; ctx.lineWidth=2.4; ctx.beginPath();
+    sc.forEach((p,i)=>{ i?ctx.lineTo(X(p.q),Y(p.sysHeadPa)):ctx.moveTo(X(p.q),Y(p.sysHeadPa)); });
+    ctx.stroke();
+    const inter=baseline.systemCurve.intersection;
+    if(inter){ ctx.fillStyle="#c62828"; ctx.beginPath();ctx.arc(X(inter.q),Y(inter.headPa),5,0,7);ctx.fill();
+      ctx.fillText(`交点 ${fmt(inter.q,0)},${fmt(inter.headPa,0)}`, X(inter.q)+8, Y(inter.headPa)-8); }
+  }
+  // 工作点
+  const fp = baseline?.fanPoints?.find(p=>p.fanId===mine.fans[0].id);
+  if(fp){ ctx.fillStyle="#1a8a4c"; ctx.beginPath();ctx.arc(X(fp.flowM3s),Y(fp.headPa),4.5,0,7);ctx.fill(); }
+  // 图例
+  ctx.font="12px sans-serif";
+  const leg=[["#6a1b9a","主扇特性曲线"],["#1457a8","网络总阻力曲线(扫描)"],["#c62828","交点/工作点"]];
+  leg.forEach((l,i)=>{ const x=pad.l+10+i*190,y=pad.t+14; ctx.fillStyle=l[0];ctx.fillRect(x,y-9,16,4); ctx.fillStyle="#33475f";ctx.fillText(l[1],x+22,y-4); });
+}
+
+// ---------- 工作面表 ----------
+function faceRow(f, baseF, planF){
+  const d=f.demand||{};
+  const qb = baseF?baseF.flowM3s:null;
+  const qp = planF?planF.flowM3s:null;
+  const target=d.targetM3s;
+  const metBase = qb!=null && qb>=target-1e-4;
+  const metPlan = qp!=null ? qp>=target-1e-4 : null;
+  const status = qp!=null ? (metPlan?'<span class="pill ok">方案达标</span>':'<span class="pill bad">仍不足</span>')
+                           : (metBase?'<span class="pill ok">基线达标</span>':'<span class="pill bad">基线不足</span>');
+  return `<tr>
+    <td class="l"><b>${esc(f.id)}</b><br><span class="hint">${esc(f.name)}</span></td>
+    <td>${f.kind==="stope"?"采场":"掘进"}</td><td>${f.workers}</td><td>${fmt(f.blastKg,0)}</td><td>${fmt(f.dieselKw,0)}</td>
+    <td>${fmt(d.qPersonM3s,2)}</td><td>${fmt(d.qBlastM3s,2)}</td><td>${fmt(d.qDieselM3s,2)}</td>
+    <td><b>${fmt(target,2)}</b></td>
+    <td class="${metBase?'ok':'bad'}">${fmt(qb,2)}</td>
+    <td class="${qp==null?'':(metPlan?'ok':'bad')}">${qp==null?"—":fmt(qp,2)}</td>
+    <td>${status}</td></tr>`;
+}
+function renderFaceTable(planSolve){
+  const baseMap={}; (baseline?.faces||[]).forEach(f=>baseMap[f.faceId]=f);
+  const planMap={}; (planSolve?.faces||[]).forEach(f=>planMap[f.faceId]=f);
+  $("#faceTable tbody").innerHTML = mine.faces.map(f=>faceRow(f, baseMap[f.id], planMap[f.id])).join("");
+  const met = (planSolve?.faces||baseline?.faces||[]).filter(f=>f.met).length;
+  const tot = mine.faces.length;
+  $("#faceTag").textContent = `当前显示：${selected>=0?"调节方案后":"基线"}，达标 ${met}/${tot}`;
+}
+
+// ---------- 方案卡片与明细 ----------
+function renderSchemes(){
+  const box=$("#schemeCards"); $("#schemePanel").style.display="block";
+  box.innerHTML = opt.schemes.map((s,i)=>`
+    <div class="scheme ${i===selected?'sel':''}" data-i="${i}">
+      <div class="p">${esc(s.policy)} ${s.feasible?'<span class="pill feas">可行</span>':'<span class="pill no">近可行</span>'}</div>
+      <div class="d">${esc(s.description)}</div>
+      <div class="row"><span>风窗数</span><b>${s.windowCount}</b></div>
+      <div class="row"><span>主扇轴功率</span><b>${fmt(s.mainFanPowerKw,1)} kW</b></div>
+      <div class="row"><span>较基线</span><b style="color:${s.powerDeltaKw<=0?'var(--ok)':'var(--bad)'}">${s.powerDeltaKw>=0?'+':''}${fmt(s.powerDeltaKw,1)} kW</b></div>
+    </div>`).join("");
+  box.querySelectorAll(".scheme").forEach(el=>el.onclick=()=>selectScheme(+el.dataset.i));
+  selectScheme(0);
+}
+async function selectScheme(i){
+  selected=i; const s=opt.schemes[i];
+  document.querySelectorAll(".scheme").forEach((el,j)=>el.classList.toggle("sel",j===i));
+  // 用方案风窗面积重新解算，取流场用于网络图与表格
+  let sol=null;
+  try{
+    sol = await post("/api/solve", {windows:s.windows.map(w=>({edgeId:w.edgeId, openingAreaM2:w.openingAreaM2})), flows:true});
+    regulated=sol;
+  }catch(e){ msg("方案流场解算失败："+e.message,true); }
+  renderNetwork(sol||baseline, s.windows);
+  renderFaceTable(sol);
+  const rows = s.windows.map((w,k)=>`<tr>
+      <td>${k+1}</td><td class="l"><b>${esc(w.edgeId)}</b><br><span class="hint">${esc(w.edgeName)}</span></td>
+      <td>${esc(w.edgeType)}</td><td><b>${fmt(w.openingAreaM2,2)}</b></td>
+      <td>${fmt(w.addedResistance,3)}</td><td>${fmt(w.baseResistance,4)}</td></tr>`).join("");
+  $("#schemeDetail").innerHTML = `
+    <h2 style="font-size:15px">方案 ${esc(s.policy)} 风窗明细（${s.windowCount} 道）
+      <span class="hint">${s.feasible?"全部工作面达标":"部分面未达标，仅供对比"} · 最大回路残差 ${s.solved?fmt(s.solved.maxLoopResidualPa,2):"—"} Pa</span></h2>
+    <div class="tblwrap" style="max-height:380px"><table>
+      <thead><tr><th>#</th><th class="l">所在巷道</th><th>类型</th><th>开口 m²</th><th>附加 R</th><th>原 R</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <p class="hint" style="margin-top:8px">方案不唯一：不同策略给出不同风窗位置/开口；推荐采用功率最低的可行方案（排序第一）。</p>`;
+}
+
+// ---------- 反风 ----------
+function renderReverse(r){
+  const pct = (r.reversalFraction*100).toFixed(1);
+  $("#reversePanel").innerHTML = `<div class="statline">
+    <div class="stat"><div class="k">风流方向翻转</div><div class="v" style="color:var(--ok)">${r.flippedBranches}/${r.countedBranches}（${pct}%）</div></div>
+    <div class="stat"><div class="k">反/正风量幅值比中位数</div><div class="v">${fmt(r.medianMagnitudeRatio,2)}</div></div>
+    <div class="stat"><div class="k">主扇正向 Q / H / P</div><div class="v" style="font-size:15px">${fmt(r.forward.mainFlowM3s,1)} m³/s · ${fmt(r.forward.mainHeadPa,0)} Pa · ${fmt(r.forward.mainShaftPowerKw,1)} kW</div></div>
+    <div class="stat"><div class="k">主扇反风 Q / H / P</div><div class="v" style="font-size:15px">${fmt(r.reverseClean.mainFlowM3s,1)} m³/s · ${fmt(r.reverseClean.mainHeadPa,0)} Pa · ${fmt(r.reverseClean.mainShaftPowerKw,1)} kW</div></div>
+  </div>`;
+}
+
+// ---------- 动作 ----------
+async function loadBaseline(){
+  msg("正在解算基线网络并扫描特性曲线…");
+  const r = await post("/api/solve", {curve:true, flows:true});
+  baseline=r; selected=-1; regulated=null;
+  renderTopCards(); renderNetwork(baseline, []); drawChart(); renderFaceTable(null);
+  msg(`基线解算完成：${baseline.converged?"收敛":"未收敛"}，${baseline.faceMetCount}/${baseline.faceTotalCount} 个工作面达标`);
+}
+$("#btnBaseline").onclick = async e=>{ e.target.disabled=true; try{ await loadBaseline(); }catch(err){ msg(err.message,true);} finally{ e.target.disabled=false; } };
+$("#btnOpt").onclick = async e=>{
+  e.target.disabled=true; msg("正在运行 4 策略调风优化（约 1~3 秒）…");
+  try{ opt = await post("/api/optimize",{schemes:4}); renderSchemes();
+    msg(opt.note); }catch(err){ msg("优化失败："+err.message,true); } finally{ e.target.disabled=false; }
+};
+$("#btnReverse").onclick = async e=>{
+  e.target.disabled=true; msg("正在进行反风演习解算…");
+  try{ rev = await post("/api/reverse",{withPlan:true}); renderReverse(rev);
+    msg(`反风演习完成：方向翻转 ${(rev.reversalFraction*100).toFixed(1)}%`); }
+  catch(err){ msg("反风解算失败："+err.message,true); } finally{ e.target.disabled=false; }
+};
+window.addEventListener("resize", ()=>{ if(baseline) drawChart(); });
+
+// ---------- 启动 ----------
+(async function init(){
+  try{
+    mine = await api("/api/mine");
+    await loadBaseline();
+  }catch(err){ msg("初始化失败："+err.message+"（请确认服务已启动）",true); }
+})();
+</script>
+</body>
+</html>
